@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>密封预测袋 · 第四号案件 · 一个定理，四百种证明</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #222; background: #f5f5f2; line-height: 1.75; }
+  .toolbar { padding: 14px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; color: #666; line-height: 1.7; }
+  .page { max-width: 190mm; margin: 8mm auto; padding: 14mm 16mm; background: #fff; border: 1px solid #e0e0dc; }
+  .warn { border: 3px double #A32D2D; border-radius: 8px; padding: 14px 18px; text-align: center; margin-bottom: 18px; }
+  .warn .big { font-family: "Songti SC", "SimSun", serif; font-size: 27px; color: #A32D2D; letter-spacing: 2px; }
+  .warn p { font-size: 13.5px; color: #555; margin-top: 6px; }
+  h1 { font-family: "Songti SC", "SimSun", serif; font-size: 26px; margin: 4px 0 4px; }
+  .sub { font-size: 13px; color: #777; letter-spacing: 3px; margin-bottom: 14px; }
+  h3 { font-size: 16px; margin: 18px 0 8px; padding-left: 9px; border-left: 4px solid #26215C; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0 10px; }
+  th, td { border: 1px solid #ccc; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #f4f3ee; font-weight: 600; }
+  .formula { font-family: "Times New Roman", "Songti SC", serif; font-size: 15px; }
+  .lead { background: #f4f3ee; border-left: 4px solid #26215C; padding: 10px 14px; font-size: 14px; margin: 10px 0 14px; }
+  .cut { margin: 26px 0 14px; border-top: 2px dashed #999; position: relative; text-align: center; }
+  .cut span { position: relative; top: -13px; background: #fff; padding: 0 12px; font-size: 12px; color: #999; letter-spacing: 2px; }
+  .adult { background: #faf8f2; border: 1px solid #e3ddc9; border-radius: 8px; padding: 14px 18px; font-size: 13.5px; }
+  .adult h2 { font-size: 16px; margin-bottom: 8px; font-family: "PingFang SC", sans-serif; }
+  .adult ol { margin-left: 18px; }
+  .adult li { margin: 7px 0; }
+  .adult .key { background: #fff3cd; padding: 0 3px; }
+  .foot { font-size: 11.5px; color: #999; margin-top: 16px; border-top: 1px solid #eee; padding-top: 10px; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .page { border: none; margin: 0 auto; }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">打印：Cmd+P（或 Ctrl+P），A4，一页。印好后<b>整页装进信封封起来</b>，交给小侦探保管——由他自己决定什么时候有资格拆。下半部分（虚线以下）是给成人的，<b>装袋前请沿虚线剪下自己留着</b>。</div>
+
+<div class="page">
+  <div class="warn">
+    <div class="big">拆 封 警 告</div>
+    <p>本袋内是"高中数学检验集"。<br>
+    任务 6 的预测<b>没有写完之前</b>，拆开它，这个案子最爽的那一下就没了——<br>
+    预测在前，对答案在后，这是侦探自己给自己定的规矩。</p>
+  </div>
+
+  <div class="sub">第 四 号 案 件 · 密 封 预 测 袋</div>
+  <h1>高中数学检验集：勾股定理后来去哪了？</h1>
+
+  <div class="lead">你预测的是"高中还会不会用到勾股定理、会以什么面目出现"。下面是真实答案——不是我说的，是高中课本里写的。一条一条对。</div>
+
+  <h3>它在高中出现的六个地方</h3>
+  <table>
+    <tr><th style="width:30%">高中的名字</th><th style="width:32%">长什么样</th><th>其实就是</th></tr>
+    <tr>
+      <td>两点间距离公式<br><span style="color:#777;font-size:12px;">（解析几何）</span></td>
+      <td class="formula">√((x₂−x₁)² + (y₂−y₁)²)</td>
+      <td>把两点连成直角三角形的斜边——本质就是勾股定理</td>
+    </tr>
+    <tr>
+      <td>三角恒等式</td>
+      <td class="formula">sin²α + cos²α = 1</td>
+      <td>单位圆上的勾股定理（斜边恰好是 1）</td>
+    </tr>
+    <tr>
+      <td>向量的模</td>
+      <td class="formula">|a| = √(x² + y²)</td>
+      <td>还是那个斜边，换了个名字叫"长度"</td>
+    </tr>
+    <tr>
+      <td>空间距离公式<br><span style="color:#777;font-size:12px;">（立体几何）</span></td>
+      <td class="formula">√(x² + y² + z²)</td>
+      <td>勾股定理进了三维——多加一项就行</td>
+    </tr>
+    <tr>
+      <td>余弦定理</td>
+      <td class="formula">c² = a² + b² − 2ab·cos C</td>
+      <td>当 C = 90° 时 cos C = 0，最后两项消失，<b>它就变回 a²+b²=c²</b></td>
+    </tr>
+    <tr>
+      <td>圆锥曲线、立体几何、复数的模……</td>
+      <td>各种算长度、算距离的地方</td>
+      <td>只要要算"多长"，它就在</td>
+    </tr>
+  </table>
+
+  <h3>所以：勾股定理在高中并没有"学完了"</h3>
+  <p style="font-size:14px;">它从一个"关于直角三角形的结论"，变成了<b>"距离"这个概念本身的定义方式</b>。<br>
+  再对一次你的预测：你猜到它会改名字吗？猜到它会进三维吗？猜到它会被一个更大的定理"包含"吗？</p>
+
+  <h3>请把这两句写回任务 6</h3>
+  <p style="font-size:14px;">① 我命中了哪几条。<br>
+  ② 我完全没想到的是哪一条——那一条就是这次最值钱的收获。</p>
+
+  <div class="cut"><span>沿 此 虚 线 剪 下 · 以 下 仅 供 成 人</span></div>
+
+  <div class="adult">
+    <h2>成人对答案看点（不要念给孩子听，用来判断该往哪追问）</h2>
+    <ol>
+      <li>孩子若总结出"证明是为了把定理连接到不同领域"，他会命中检验集里最漂亮的一击：<span class="key">勾股定理最后变成了"距离"的定义</span>。此时值得追问一句："那你说，是勾股定理变了，还是数学变了？"</li>
+      <li><b>最有价值的意外点是余弦定理。</b>孩子的默认直觉往往是"新公式来了，旧公式就作废了"。真相相反：<span class="key">余弦定理包含勾股定理，不是取代它</span>。让他自己动手把 C=90° 代进去，看着后两项消失——这一下比任何讲解都有力。</li>
+      <li>由此升级出这个课题真正的那条规则：<span class="key">数学的发展不是把旧的推翻，是把旧的变成新的特例。</span>这句话请让他自己说出来，你只负责等。</li>
+      <li>如果他预测得很少或很空，不要补答案。只问一句："你学过的哪个公式里，藏着一个平方加平方？"——够他找回来了。</li>
+      <li>如果他反过来说"那 sin²+cos²=1 是循环论证吗"——恭喜，他把 16 号卡的坑记住了。答案：<span class="key">在高中的公理体系里，这个恒等式是从勾股定理推出来的，所以拿它回头证勾股定理才是循环；单独使用它不是。</span>这个区分很深，他能问出来已经很了不起。</li>
+    </ol>
+  </div>
+
+  <div class="foot">
+    第四号案件《一个定理，四百种证明》· 密封预测袋 · 配套：探索任务书任务 6<br>
+    公式为通行高中数学内容，请对照孩子所用教材版本核对表述。
+  </div>
+</div>
+</body>
+</html>

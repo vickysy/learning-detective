@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>数学文物证据卡 · 共24张（数学的年龄之谜）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #222; background: #f5f5f2; }
+  .toolbar { padding: 16px 24px; background: #fff; border-bottom: 1px solid #ddd; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .toolbar h1 { font-size: 18px; }
+  .toolbar .tip { font-size: 13px; color: #666; flex-basis: 100%; }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+  .sheet { max-width: 210mm; margin: 0 auto; padding: 10mm; }
+  .cover {
+    background: #fff; border: 1px solid #ddd; border-radius: 8px;
+    padding: 22mm 18mm; margin-bottom: 6mm; text-align: center;
+    page-break-after: always; break-after: page;
+  }
+  .cover .case { font-size: 13px; letter-spacing: 6px; color: #777; }
+  .cover h1 {
+    font-family: "Songti SC", "SimSun", serif; font-size: 40px;
+    margin: 10px 0 6px; letter-spacing: 2px;
+  }
+  .cover .sub { font-size: 15px; color: #666; margin-bottom: 20px; }
+  .cover .riddle {
+    text-align: left; background: #f7f5ee; border-left: 4px solid #5B2A86;
+    padding: 14px 18px; margin: 0 auto 20px; font-size: 14px; line-height: 1.85; max-width: 150mm;
+  }
+  .cover .riddle b { color: #5B2A86; }
+  .cover .stamp {
+    display: inline-block; border: 2px solid #A32D2D; color: #A32D2D;
+    border-radius: 6px; padding: 5px 16px; font-size: 15px; font-weight: 600; margin-bottom: 16px;
+  }
+  .cover .facts { font-size: 13px; color: #555; line-height: 2; margin-bottom: 14px; }
+  .cover .legend-print { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: 12px; margin-bottom: 16px; }
+  .cover .legend-print span { display: inline-flex; align-items: center; gap: 4px; }
+  .cover .legend-print i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; }
+  .cover .note { font-size: 11.5px; color: #888; line-height: 1.8; border-top: 1px solid #eee; padding-top: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .card {
+    border: 1px dashed #aaa; border-radius: 6px; padding: 10px 12px 12px;
+    background: #fff; break-inside: avoid; page-break-inside: avoid;
+    display: flex; flex-direction: column; min-height: 68mm;
+  }
+  .card .meta { display: flex; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 6px; flex-wrap: wrap; }
+  .card .no { color: #999; }
+  .badge { padding: 1px 7px; border-radius: 9px; font-weight: 600; color: #fff; }
+  .card h2 { font-family: "Songti SC", "SimSun", serif; font-size: 20px; text-align: center; margin: 4px 0 2px; }
+  .desc { font-size: 13px; color: #555; text-align: center; margin: 4px 0 8px; line-height: 1.6; }
+  .secret { margin-top: auto; border-top: 1px solid #eee; padding-top: 8px; font-size: 12.5px; line-height: 1.65; }
+  .secret .row { display: flex; gap: 6px; margin: 2px 0; }
+  .secret .k { flex: none; color: #999; font-size: 11.5px; padding-top: 1px; }
+  .secret .hook { margin-top: 5px; background: #f7f5ee; border-radius: 5px; padding: 6px 8px; font-size: 12px; color: #6b5518; }
+  .g1 { background: #3B6D11; } .bg1 { border-left: 5px solid #3B6D11; }
+  .g2 { background: #185FA5; } .bg2 { border-left: 5px solid #185FA5; }
+  .g3 { background: #0F6E56; } .bg3 { border-left: 5px solid #0F6E56; }
+  .g4 { background: #BA7517; } .bg4 { border-left: 5px solid #BA7517; }
+  .g5 { background: #A32D2D; } .bg5 { border-left: 5px solid #A32D2D; }
+  .g6 { background: #5B2A86; } .bg6 { border-left: 5px solid #5B2A86; }
+  body.hide-secret .secret { display: none; }
+  body.hide-secret .card { min-height: 46mm; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet { max-width: none; padding: 0; }
+    @page { size: A4; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <h1>数学文物证据卡（24张 · 数学的年龄之谜）</h1>
+  <div class="legend">
+    <span><i class="g1"></i>一年级</span>
+    <span><i class="g2"></i>二年级</span>
+    <span><i class="g3"></i>三年级</span>
+    <span><i class="g4"></i>四年级</span>
+    <span><i class="g5"></i>五年级</span>
+    <span><i class="g6"></i>六年级</span>
+  </div>
+  <button id="toggleSecret" style="padding:6px 14px;border:1px solid #999;border-radius:6px;background:#fff;cursor:pointer;font-size:13px;">隐藏年代信息（打印探究版）</button>
+  <span class="tip">打印：Cmd+P（或 Ctrl+P），A4，建议彩色，打印后沿虚线裁开。<b>先点上面按钮切到「探究版」打印</b>——探究版没有年代信息，给侦探团分类、排时间线用；任务 3 揭晓时再打印「完整版」。年级色条为人教版常见编排，<b>请对照孩子课本校准</b>；历史年代为学界通说、取约数。</span>
+</div>
+<div class="sheet">
+  <div class="cover">
+    <div class="case">第 二 号 案 件</div>
+    <h1>数学的年龄之谜</h1>
+    <div class="sub">数学文物证据卡 · 全套 24 张</div>
+    <div class="riddle">
+      你从一年级学到现在的数学，几乎每一样都比孔子还老——分数四千岁，圆周率两千多岁。<br>
+      可是有个奇怪的东西：中国人两千年前就会用它算账，欧洲最聪明的数学家到四百年前还在吵架，说它是"荒谬的数"——它现在就躺在你六年级的课本里。<br>
+      更奇怪的是：你<b>一年级第一天</b>就在用的"="，才四百多岁，比六年级那个"荒谬的数"年轻得多。<br>
+      <b>课本教数学的顺序，到底是不是人类发明数学的顺序？如果不是，课本在按什么排？</b>
+    </div>
+    <div class="stamp" id="coverStamp">探究版 · 不含年代信息</div>
+    <div class="facts">
+      本套证据卡共 <b>24</b> 张，覆盖一年级到六年级的数学概念<br>
+      左侧色条 = 这个概念在小学几年级学
+    </div>
+    <div class="legend-print">
+      <span><i class="g1"></i>一年级</span>
+      <span><i class="g2"></i>二年级</span>
+      <span><i class="g3"></i>三年级</span>
+      <span><i class="g4"></i>四年级</span>
+      <span><i class="g5"></i>五年级</span>
+      <span><i class="g6"></i>六年级</span>
+    </div>
+    <div class="note">
+      沿虚线裁开即可使用 · 建议裁好后装入信封或密封袋保存<br>
+      年级为人教版常见编排，请对照孩子课本校准；历史年代为学界通说、取约数
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const CARDS = [
+{t:"数数与计数刻痕",gt:"一年级",gc:"g1",desc:"在骨头、木头上刻道道来记数——“数数”这件事本身",born:"约2万年前 · 非洲",who:"伊尚戈骨",hook:"人类最早的“作业本”是一根刻满道道的骨头。"},
+{t:"加号减号 + −",gt:"一年级",gc:"g1",desc:"表示相加、相减的两个小符号",born:"约500年前 · 欧洲",who:"15世纪末商人账本",hook:"你入学第一周就用的符号，哥伦布那会儿才发明。"},
+{t:"等号 =",gt:"一年级",gc:"g1",desc:"表示“两边一样多”的两条小横线",born:"1557年 · 英国",who:"雷科德",hook:"发明理由：“没有什么比两条平行线更相等了。”"},
+{t:"十进位值制",gt:"一年级",gc:"g1",desc:"逢十进一：个位、十位、百位……数位的规矩",born:"先秦 · 中国算筹；数字符号定型于印度",who:"算筹 / 印度数字",hook:"“逢十进一”是中国算筹和印度数字的合作成果。"},
+{t:"乘法与九九表",gt:"二年级",gc:"g2",desc:"一一得一、二二得四……你背过的乘法口诀",born:"先秦 · 中国",who:"里耶秦简九九表",hook:"秦朝小吏也背九九表——考古挖出过写着口诀的竹简。"},
+{t:"零",gt:"一~四年级",gc:"g1",desc:"0：表示“什么都没有”的那个数",born:"628年成体系 · 印度",who:"婆罗摩笈多",hook:"“什么都没有”也算一个数？人类想通这件事用了几千年。"},
+{t:"分数",gt:"三年级",gc:"g3",desc:"把一个东西平均分，取其中几份：1/2、3/4",born:"约3600年前 · 古埃及；系统化于汉代中国",who:"莱因德纸草书 /《九章算术》",hook:"分金字塔时代的面包，就得会分数。"},
+{t:"长度与测量单位",gt:"二年级",gc:"g2",desc:"米、厘米……用统一的单位量长短",born:"数千年前 · 各文明",who:"尼罗河丈量员",hook:"古埃及“测量员”用绳子丈量被洪水抹掉的田界。"},
+{t:"时间：60进制的分秒",gt:"二~三年级",gc:"g2",desc:"1小时=60分，1分=60秒",born:"约4000年前 · 巴比伦",who:"巴比伦泥板",hook:"一小时60分不是十进制——是巴比伦人留给全世界的“遗产”。"},
+{t:"图形与轴对称",gt:"二~四年级",gc:"g2",desc:"对折后两边完全重合的图形和花纹",born:"史前 · 各文明",who:"陶器纹样",hook:"人类会画对称花纹，比会写字早得多。"},
+{t:"面积计算",gt:"三~五年级",gc:"g3",desc:"长×宽：算一块地、一张纸有多大",born:"约4000年前 · 埃及 / 巴比伦",who:"《九章算术》方田章",hook:"收多少税，按地有多大算——面积是“税官的数学”。"},
+{t:"大数与亿",gt:"四年级",gc:"g4",desc:"万、亿……给巨大的数起名字",born:"汉代 · 中国有系统命名",who:"《数术记遗》",hook:"“亿、兆、京……”古人早就给巨大数字起好了名字。"},
+{t:"小数",gt:"四~五年级",gc:"g4",desc:"0.5、3.14……带小数点的数",born:"魏晋有雏形 · 中国；1585年普及 · 欧洲",who:"刘徽 / 斯蒂文《论十分位》",hook:"欧洲人用上小数点，比中国人晚了一千多年。"},
+{t:"负数",gt:"六年级",gc:"g6",desc:"比0还小的数：−1、−10、零下5℃",born:"汉代 · 中国",who:"《九章算术》正负术",hook:"中国人用红黑算筹算正负两千年，欧洲人四百年前还说它“荒谬”。"},
+{t:"质数",gt:"五年级",gc:"g5",desc:"只能被1和它自己整除的数：2、3、5、7……",born:"约2300年前 · 希腊",who:"欧几里得《几何原本》",hook:"欧几里得证明质数有无穷多个——这个证明今天还在用。"},
+{t:"圆周率 π",gt:"六年级",gc:"g6",desc:"圆的周长÷直径，永远约等于3.14……",born:"阿基米德（前3世纪）→ 祖冲之（5世纪）",who:"祖冲之",hook:"祖冲之算到小数点后7位，领先世界近千年。"},
+{t:"圆的面积",gt:"六年级",gc:"g6",desc:"S=πr²：算一个圆有多大",born:"前3世纪 · 希腊；刘徽割圆 · 中国",who:"阿基米德 / 刘徽",hook:"“割之弥细，所失弥少”——刘徽用切披萨的办法逼近圆。"},
+{t:"体积",gt:"五~六年级",gc:"g5",desc:"算一个立体的东西占多大空间",born:"前3世纪 · 希腊",who:"阿基米德",hook:"阿基米德在浴缸里想通体积，光着身子喊“尤里卡”。"},
+{t:"用字母表示数",gt:"五年级",gc:"g5",desc:"用 x、a 这样的字母代表一个数",born:"1591年 · 法国",who:"韦达",hook:"你五年级学的“字母表示数”只有400多岁，特别年轻。"},
+{t:"简易方程",gt:"五年级",gc:"g5",desc:"含有未知数的等式，解出 x 是多少",born:"汉代方程组 · 中国；“代数”之名来自9世纪 · 阿拉伯",who:"《九章算术》/ 花拉子米",hook:"“代数”（algebra）这个词，是一本阿拉伯书名的一部分。"},
+{t:"比与比例",gt:"六年级",gc:"g6",desc:"3∶2 这样的比，以及按比例分配",born:"前4世纪 · 希腊；《九章算术》粟米章",who:"欧多克索斯",hook:"换米换布的生意经，逼出了比例。"},
+{t:"百分数",gt:"六年级",gc:"g6",desc:"50%、九折……每一百份里占几份",born:"古罗马税制起源",who:"罗马税吏",hook:"% 最早是收税的：每一百抽几。"},
+{t:"统计图表",gt:"四~六年级",gc:"g4",desc:"条形图、折线图、扇形图",born:"1786年 · 英国",who:"普莱费尔",hook:"条形图折线图只有200多岁——比负数年轻两千岁。"},
+{t:"可能性（概率）",gt:"五年级",gc:"g5",desc:"抛硬币正面朝上的可能性有多大",born:"1654年 · 法国",who:"帕斯卡与费马的通信",hook:"概率论诞生于两位数学家讨论赌局的通信。"}
+];
+const grid = document.getElementById('grid');
+CARDS.forEach((card, i) => {
+  const el = document.createElement('div');
+  el.className = `card b${card.gc}`;
+  el.innerHTML = `
+    <div class="meta">
+      <span class="no">No.${String(i + 1).padStart(2, '0')}</span>
+      <span class="badge ${card.gc}">${card.gt}</span>
+    </div>
+    <h2>${card.t}</h2>
+    <div class="desc">${card.desc}</div>
+    <div class="secret">
+      <div class="row"><span class="k">诞生</span><b>${card.born}</b></div>
+      <div class="row"><span class="k">人物/著作</span><span>${card.who}</span></div>
+      <div class="hook">${card.hook}</div>
+    </div>`;
+  grid.appendChild(el);
+});
+const btn = document.getElementById('toggleSecret');
+const stamp = document.getElementById('coverStamp');
+function syncVersion() {
+  const hidden = document.body.classList.contains('hide-secret');
+  btn.textContent = hidden ? '显示年代信息（打印完整版）' : '隐藏年代信息（打印探究版）';
+  stamp.textContent = hidden ? '探究版 · 不含年代信息' : '完整版 · 含年代信息（揭晓用）';
+  stamp.style.borderColor = hidden ? '#A32D2D' : '#0F6E56';
+  stamp.style.color = hidden ? '#A32D2D' : '#0F6E56';
+}
+document.body.classList.add('hide-secret');
+syncVersion();
+btn.addEventListener('click', () => {
+  document.body.classList.toggle('hide-secret');
+  syncVersion();
+});
+</script>
+</body>
+</html>

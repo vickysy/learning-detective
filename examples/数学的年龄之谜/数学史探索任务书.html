@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>数学探索任务书 · 数学的年龄之谜</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #222; background: #f5f5f2; line-height: 1.7; }
+  .toolbar { padding: 14px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; color: #666; }
+  .page { max-width: 190mm; margin: 8mm auto; padding: 14mm 16mm; background: #fff; border: 1px solid #e0e0dc; min-height: 260mm; page-break-after: always; position: relative; }
+  .mission-tag { display: inline-block; background: #26215C; color: #fff; padding: 2px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  h1 { font-family: "Songti SC", "SimSun", serif; font-size: 30px; margin: 8px 0; }
+  h2 { font-family: "Songti SC", "SimSun", serif; font-size: 22px; margin: 4px 0 10px; }
+  .brief { background: #f4f3ee; border-left: 4px solid #26215C; padding: 10px 14px; margin: 10px 0 14px; font-size: 14.5px; }
+  .deliver { font-size: 13px; color: #555; margin: 8px 0 14px; }
+  .deliver span { display: inline-block; margin-right: 14px; }
+  .q { font-size: 15px; font-weight: 600; margin: 14px 0 6px; }
+  .hint { font-size: 12.5px; color: #888; margin: -2px 0 6px; }
+  .lines { border: 1px solid #ddd; border-radius: 6px; background: repeating-linear-gradient(to bottom, #fff 0, #fff 26px, #e3e3de 26px, #e3e3de 27px); }
+  .lines.h3 { height: 81px; } .lines.h4 { height: 108px; } .lines.h6 { height: 162px; } .lines.h8 { height: 216px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0 12px; }
+  th, td { border: 1px solid #ccc; padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { background: #f4f3ee; font-weight: 600; }
+  td.blank { height: 34px; }
+  .cover { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .cover h1 { font-size: 40px; margin: 18px 0 6px; }
+  .cover .sub { font-size: 16px; color: #666; letter-spacing: 4px; }
+  .cover .field { font-size: 17px; margin: 10px auto; }
+  .cover .field u { display: inline-block; min-width: 140px; border-bottom: 1px solid #333; text-decoration: none; }
+  .oath { max-width: 120mm; margin: 26px auto 0; text-align: left; background: #f4f3ee; padding: 16px 20px; border-radius: 8px; font-size: 14.5px; }
+  .footer-num { position: absolute; bottom: 8mm; right: 16mm; font-size: 11px; color: #aaa; }
+  .checkbox { display: inline-block; width: 13px; height: 13px; border: 1.5px solid #666; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .page { border: none; margin: 0 auto; min-height: auto; }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">打印：Cmd+P（或 Ctrl+P），A4。给侦探团的建议用法：<b>一次只做一个任务，做完再翻下一页</b>。这本册子里没有标准答案——答案由大侦探自己找出来，证据说了算。</div>
+
+<div class="page cover">
+  <div class="sub">数学探索任务书 · 侦探团案件</div>
+  <h1>数学的年龄之谜</h1>
+  <p style="font-size:15px;color:#666;">一个大人也没有标准答案的真实谜题</p>
+  <div style="margin-top:30px;">
+    <div class="field">首席大侦探：<u></u></div>
+    <div class="field">侦探团搭档：<u></u>　<u></u></div>
+    <div class="field">开工日期：<u></u>　结案日期：<u></u></div>
+  </div>
+  <div class="oath">
+    <b>大侦探守则</b><br>
+    一、猜想可以大胆离谱，但结论要有证据或数据撑腰。<br>
+    二、找证据的方法我自己挑：数卡片、上网查、问 AI、问老师问家长……都是侦探的本事。<br>
+    三、说"我不知道"不丢人；说"我猜是……我去查查"，特别酷。<br>
+    四、这是一个很酷的侦探项目，我就是数学史大侦探。
+  </div>
+</div>
+
+<div class="page">
+  <span class="mission-tag">任务 0 · 接案</span>
+  <h2>这案子哪里不对劲？</h2>
+  <div class="brief">
+    你从一年级学到现在的数学，几乎每一样都比孔子还老——分数四千岁，圆周率两千多岁。<br>
+    可是有个奇怪的东西：中国人两千年前就会用它算账，欧洲最聪明的数学家到四百年前还在吵架，说它是"荒谬的数"——它现在就躺在你六年级的课本里。<br>
+    更奇怪的是：你<b>一年级第一天</b>就在用的"="，才四百多岁，比六年级那个"荒谬的数"年轻得多。<br>
+    <b>课本教数学的顺序，到底是不是人类发明数学的顺序？如果不是，课本在按什么排？</b>
+  </div>
+  <div class="deliver"><span><i class="checkbox"></i>每位侦探至少写下 2 个大胆猜想</span></div>
+  <div class="q">我的猜想一：课本这么排，可能是因为……</div>
+  <div class="lines h3"></div>
+  <div class="q">我的猜想二：</div>
+  <div class="lines h3"></div>
+  <div class="q">我的猜想三（有就写）：</div>
+  <div class="lines h3"></div>
+  <p class="hint" style="margin-top:10px;">猜想不用对。后面每个任务都会用证据检验它们——被自己推翻的猜想，是大侦探的勋章。组队玩法：每人先自己写，写完再交换看，谁的猜想最大胆？</p>
+  <div class="footer-num">任务书 · 2</div>
+</div>
+
+<div class="page">
+  <span class="mission-tag">任务 1 · 清点证据</span>
+  <h2>先数清楚，再谈观点</h2>
+  <div class="brief">你们会拿到 24 张「数学文物证据卡」（探究版）。第一件事：像清点案发现场一样，把它们数清楚。卡片左边的色条代表年级。</div>
+  <div class="deliver"><span><i class="checkbox"></i>年级统计表</span><span><i class="checkbox"></i>学过/没学过清点</span><span><i class="checkbox"></i>一条让你意外的发现</span></div>
+  <div class="q">年级统计：每个年级的数学有几张卡？</div>
+  <table>
+    <tr><th>年级</th><td style="width:13%">一年级</td><td style="width:13%">二年级</td><td style="width:13%">三年级</td><td style="width:13%">四年级</td><td style="width:13%">五年级</td><td style="width:13%">六年级</td></tr>
+    <tr><th>几张</th><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <p class="hint">有的卡横跨几个年级（比如"零"），你们自己商量算给谁——商量的理由也记一笔。</p>
+  <div class="q">清点战果：我们已经学过的有 ____ 张；还没学过、马上六年级要学的有 ____ 张（写编号）：</div>
+  <div class="lines h3"></div>
+  <div class="q">数完之后，最让我们意外的一件事：</div>
+  <div class="lines h3"></div>
+  <div class="footer-num">任务书 · 3</div>
+</div>
+
+<div class="page">
+  <span class="mission-tag">任务 2 · 发明你的结构</span>
+  <h2>如果这 24 件文物归你们管</h2>
+  <div class="brief">这个任务有两步。<b>第一步</b>：把 24 张卡想怎么分就怎么分——按"符号/图形/方法"、按"生活里用不用得上"、按"喜欢不喜欢"……摆几种都行，给最得意的一种里的每堆起名字。<b>第二步（本案核心）</b>：按<b>你们猜的"人类发明它们的先后"</b>，把 24 张卡排成一条长长的时间线。</div>
+  <div class="deliver"><span><i class="checkbox"></i>试过至少 3 种摆法</span><span><i class="checkbox"></i>「我们的分类法」</span><span><i class="checkbox"></i>时间线排完并拍照</span></div>
+  <div class="q">我们的分类法（堆名 + 这堆里的编号）</div>
+  <table>
+    <tr><th style="width:32%">这一堆叫……</th><th>里面住着（编号）</th></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+  </table>
+  <div class="q">我们猜的时间线：最古老的 5 张（编号）→</div>
+  <div class="lines h3"></div>
+  <div class="q">我们猜的时间线：最年轻的 5 张（编号）→</div>
+  <div class="lines h3"></div>
+  <div class="q">排的时候吵得最凶的一张卡是 No.____，两边的理由是：</div>
+  <div class="lines h3"></div>
+  <div class="footer-num">任务书 · 4</div>
+</div>
+
+<div class="page">
+  <span class="mission-tag">任务 3 · 对照专家</span>
+  <h2>拆开真实年代，验你们的时间线</h2>
+  <div class="brief">现在可以领取<b>完整版卡片</b>了——每件"数学文物"的真实年龄、出生地和背后的人都印在上面。把真实年代和你们猜的时间线摆在一起对照。</div>
+  <div class="deliver"><span><i class="checkbox"></i>找出最看走眼的 3 张</span><span><i class="checkbox"></i>总结「课本排序规则」</span><span><i class="checkbox"></i>回看任务 0 的猜想</span></div>
+  <div class="q">我们看得最走眼的 3 张卡</div>
+  <table>
+    <tr><th style="width:28%">哪张卡</th><th style="width:33%">我们以为它……</th><th>其实它……</th></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+  </table>
+  <div class="q">灵魂拷问：一年级学的都很老吗？六年级学的都很年轻吗？举出反例：</div>
+  <div class="lines h3"></div>
+  <div class="q">我们总结的「课本排序规则」——课本不按发明年代排，那它在按什么排？（几条写几条）</div>
+  <div class="lines h4"></div>
+  <div class="q">现在回看任务 0 的猜想——哪个站住了？哪个被推翻了？</div>
+  <div class="lines h3"></div>
+  <div class="footer-num">任务书 · 5</div>
+</div>
+
+<div class="page">
+  <span class="mission-tag">任务 4 · 你来当主编</span>
+  <h2>出版社聘请你编一册课本</h2>
+  <div class="brief">出版社想给三年级出一个全新单元：《数学从哪来》。聘你们当主编。规矩：从 24 张卡里<b>只能选 6 张</b>，编成 2 个小单元（每单元 3 张），单元名字你们起。名额有限——再有名的文物也可能落选。</div>
+  <div class="deliver"><span><i class="checkbox"></i>两个单元编完</span><span><i class="checkbox"></i>写出淘汰理由</span></div>
+  <div class="q">我们的单元一：《________________》</div>
+  <table>
+    <tr><th style="width:34%">选入的卡（编号+名字）</th><th>选它的理由（要让三年级看得懂、觉得酷）</th></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+  </table>
+  <div class="q">我们的单元二：《________________》</div>
+  <table>
+    <tr><th style="width:34%">选入的卡（编号+名字）</th><th>选它的理由</th></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+  </table>
+  <div class="q">落选感言：我们忍痛淘汰了大名鼎鼎的《__________》，因为：</div>
+  <div class="lines h3"></div>
+  <div class="footer-num">任务书 · 6</div>
+</div>
+
+<div class="page">
+  <span class="mission-tag">任务 5 · 关系网</span>
+  <h2>数学文物是有亲戚的</h2>
+  <div class="brief">24 件文物不是 24 个孤岛。有的出自同一个文明，有的是同一本书里的邻居，有的是一个符号的"旅行故事"。把关系网找出来（上网查、问 AI 都是侦探的正当手段）。</div>
+  <div class="deliver"><span><i class="checkbox"></i>「中国队」证据链</span><span><i class="checkbox"></i>一个符号的旅行</span><span><i class="checkbox"></i>负数中欧对比</span></div>
+  <div class="q">中国队证据链：哪些卡上中国立了功？（写编号，并给这条证据链起个响亮的名字）</div>
+  <div class="lines h3"></div>
+  <div class="q">一个符号的旅行：我们选 ____（= / + / − / % / π 任选一个），查到它的来历是……</div>
+  <div class="lines h4"></div>
+  <div class="q">特别对比：负数在中国 vs 在欧洲的待遇</div>
+  <table>
+    <tr><th style="width:28%"></th><th>在中国</th><th>在欧洲</th></tr>
+    <tr><th>什么时候接受它</th><td class="blank"></td><td></td></tr>
+    <tr><th>人们怎么对待它</th><td class="blank"></td><td></td></tr>
+  </table>
+  <div class="q">加分题：出现次数最多的那本中国古书叫什么？它一共出现在几张卡上？</div>
+  <div class="lines h3"></div>
+  <div class="footer-num">任务书 · 7</div>
+</div>
+
+<div class="page">
+  <span class="mission-tag">任务 6 · 预测检验</span>
+  <h2>真正的规律，能预测未来</h2>
+  <div class="brief">你们已经研究出了课本排数学的规则。科学家的规矩是：<b>规律必须能预测</b>。现在预测：初中数学课本会教什么样的数学？它们会更老、还是更年轻？先把预测写完——写完之后，才轮到拆那个密封预测袋对答案。这是侦探的荣誉规则。</div>
+  <div class="deliver"><span><i class="checkbox"></i>预测先写完</span><span><i class="checkbox"></i>再拆预测袋</span><span><i class="checkbox"></i>记录命中与意外</span></div>
+  <div class="q">我们的预测（越具体越好：初中会出现什么新数学？大概几岁？会不会有很老的东西杀回来？）</div>
+  <div class="lines h6"></div>
+  <div class="q">拆袋之后——我们命中了：</div>
+  <div class="lines h3"></div>
+  <div class="q">没想到的是（意外往往藏着新规律，把升级后的规则写下来）：</div>
+  <div class="lines h3"></div>
+  <div class="footer-num">任务书 · 8</div>
+</div>
+
+<div class="page">
+  <span class="mission-tag">任务 7 · 你来当老师</span>
+  <h2>能教会别人，才算真的懂</h2>
+  <div class="brief">选一个"人类自己也学了几千年才想通"的概念——比如"为什么 0 很伟大"或者"负数到底是什么"——然后<b>真的教一次</b>（教给弟弟妹妹、爸爸妈妈或低年级的小朋友都行）。光让他背可不算哦。</div>
+  <div class="deliver"><span><i class="checkbox"></i>教案设计好</span><span><i class="checkbox"></i>真的教了一次</span><span><i class="checkbox"></i>检验了他学会没有</span></div>
+  <div class="q">我要教的概念：____________　我的学生是：________</div>
+  <div class="q">我的教法（至少两招：可以画画、讲文物故事、演出来、用温度计、用 AI 生图……）</div>
+  <div class="lines h6"></div>
+  <div class="q">我怎么检验他真的懂了（问什么问题？让他做什么？）</div>
+  <div class="lines h3"></div>
+  <div class="q">教完之后的实况：哪招管用？哪招失灵？如果重教一次我会……</div>
+  <div class="lines h4"></div>
+  <div class="footer-num">任务书 · 9</div>
+</div>
+
+<div class="page">
+  <span class="mission-tag">任务 8 · 千年同款困惑卡</span>
+  <h2>你犯过的难，人类也犯了几千年</h2>
+  <div class="brief">欧洲最聪明的数学家，抗拒负数抗拒了几百年；"0 也算一个数"这件事，人类想了几千年才想通。翻翻证据卡：哪些让你犯过难的数学，人类自己当年也犯难？攒满三张，你会发现一个了不起的秘密。</div>
+  <div class="deliver"><span><i class="checkbox"></i>至少三张同款困惑卡</span></div>
+  <table>
+    <tr><th style="width:30%">让我犯过难的数学</th><th style="width:34%">人类也犯难的证据（卡片编号+一句话）</th><th>我想对当时的自己说</th></tr>
+    <tr><td style="height:60px"></td><td></td><td></td></tr>
+    <tr><td style="height:60px"></td><td></td><td></td></tr>
+    <tr><td style="height:60px"></td><td></td><td></td></tr>
+    <tr><td style="height:60px"></td><td></td><td></td></tr>
+  </table>
+  <p class="hint">示例（可以模仿）：负数——欧洲数学家吵了几百年才肯收下它（No.14）——我三分钟没想通，太正常了。</p>
+  <div class="q">攒满三张后，我发现的秘密是：</div>
+  <div class="lines h3"></div>
+  <div class="footer-num">任务书 · 10</div>
+</div>
+
+<div class="page">
+  <span class="mission-tag">任务 9 · 二创工坊</span>
+  <h2>把数学文物做成你的作品</h2>
+  <div class="brief">选至少 3 张卡，每张做一个作品。形式菜单：给祖冲之发朋友圈（评论区谁来留言？）/ 演"欧洲拒收负数"小剧场 / 用 AI 生图画《九章算术》工作现场或伊尚戈骨（提示词必须自己写，AI 画错了就回卡片和资料里找证据改提示词）/ 写符号自传《我是等号，我今年 468 岁》/ 拍一条"数学文物介绍"短视频……也可以发明你们自己的形式。</div>
+  <div class="deliver"><span><i class="checkbox"></i>作品一</span><span><i class="checkbox"></i>作品二</span><span><i class="checkbox"></i>作品三</span></div>
+  <table>
+    <tr><th style="width:26%">哪张卡</th><th style="width:24%">作品形式</th><th>制作人说明：我为什么这样处理（哪个细节让我做了这个决定）</th></tr>
+    <tr><td style="height:52px"></td><td></td><td></td></tr>
+    <tr><td style="height:52px"></td><td></td><td></td></tr>
+    <tr><td style="height:52px"></td><td></td><td></td></tr>
+  </table>
+  <div class="q">做作品的时候，我重新查明白的一个细节：</div>
+  <div class="lines h4"></div>
+  <div class="footer-num">任务书 · 11</div>
+</div>
+
+<div class="page">
+  <span class="mission-tag">任务 10 · 结案发布会</span>
+  <h2>向全世界（先从全家开始）公布你们的发现</h2>
+  <div class="brief">开一场发布会：形式你们定（海报 / 演讲 / 视频）。硬性要求只有三条：有数据、有你们总结的课本排序规则、有一个"最得意的发现"。组队的话，每位侦探至少主讲一段。观众只许提问，不许纠正。</div>
+  <div class="deliver"><span><i class="checkbox"></i>数据</span><span><i class="checkbox"></i>规则清单</span><span><i class="checkbox"></i>最得意的发现</span><span><i class="checkbox"></i>发布会开完</span></div>
+  <div class="q">我们总结的「课本排数学的规则」（几条写几条）</div>
+  <div class="lines h6"></div>
+  <div class="q">结案最后两问（想怎么答就怎么答，没有标准答案）</div>
+  <div class="q" style="font-weight:400;">① 研究完这 24 件文物，你觉得数学到底在研究什么？</div>
+  <div class="lines h3"></div>
+  <div class="q" style="font-weight:400;">② 那你觉得，学数学是在学什么？</div>
+  <div class="lines h3"></div>
+  <p class="hint" style="margin-top:12px;">把这两个答案拍照存好。一年以后再答一次，和今天的比一比——那就是你长大的证据。</p>
+  <div class="footer-num">任务书 · 12</div>
+</div>
+
+</body>
+</html>

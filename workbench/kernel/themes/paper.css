@@ -1,0 +1,20 @@
+/* 主题变量。想换配色，只改这个文件里的颜色，界面结构不受影响。 */
+:root {
+  --font: -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --bg: #faf9f7;
+  --panel: #ffffff;
+  --panel-2: #f4f2ee;
+  --ink: #1f1d1a;
+  --ink-2: #403c36;
+  --ink-3: #6f6a62;
+  --ink-4: #a39d93;
+  --line: #eae7e0;
+  --line-2: #dcd8cf;
+  --hover: #f3f1ec;
+  --accent: #3b5bdb;
+  --accent-soft: #e8ecfb;
+  --accent-ink: #2b4bc4;
+  --on-accent: #ffffff;
+  --danger: #d64545;
+  --warn: #e0a419;
+}

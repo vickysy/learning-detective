@@ -1,0 +1,103 @@
+/* 港风复古 · hkretro
+   参考的是八九十年代香港的印刷与招牌：做旧米白纸、墨绿、朱红、霓虹玫红与湖蓝、暖黄。
+   中文标题用宋体（港式招牌的骨架），正文用系统黑体保证可读。
+   想换配色只改这个文件，界面结构不受影响。 */
+:root {
+  --font: "PingFang SC", "Microsoft YaHei", -apple-system, system-ui, sans-serif;
+  --font-title: "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+
+  /* 纸与面：做旧米白，带一点点暖 */
+  --bg: #efe9dc;
+  --panel: #fbf7ee;
+  --panel-2: #f3ecdd;
+
+  /* 墨：不用纯黑，用带绿的深墨，更像旧印刷 */
+  --ink: #1c2b2a;
+  --ink-2: #3c4c48;
+  --ink-3: #6f7a73;
+  --ink-4: #9aa39a;
+
+  /* 线：像旧账簿的浅褐格线 */
+  --line: #e0d7c4;
+  --line-2: #cdc0a6;
+  --hover: #f6efdf;
+
+  /* 主色：招牌朱红 */
+  --accent: #c0392b;
+  --accent-soft: #f7e6e1;
+  --accent-ink: #8e2a20;
+  --on-accent: #fbf7ee;
+
+  --danger: #a8322a;
+  --warn: #d9962a;
+
+  /* 港风点缀色（书桌、徽章、图表会用到） */
+  --neon-rose: #e0356b;
+  --neon-cyan: #12969b;
+  --neon-amber: #e8a317;
+  --deep-teal: #14403c;
+  --night: #12212b;
+}
+
+/* 纸纹：极细的斜向网点，打印和截图都不糊 */
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(28,43,42,0.055) 1px, transparent 0);
+  background-size: 7px 7px;
+}
+
+/* 标题走宋体，带一点字距，像招牌 */
+h1, h2, h3, .brandName, .homeGreeting {
+  font-family: var(--font-title);
+  letter-spacing: 1px;
+}
+
+/* 顶部品牌区：深墨绿底 + 霓虹三色细条，像旧唱片封套的书脊 */
+.brand, .sidebarHead {
+  background: var(--deep-teal);
+  color: #f3ecdd;
+  border-bottom: 3px solid var(--accent);
+}
+.brand *, .sidebarHead * { color: #f3ecdd; }
+
+/* 主色按钮做成印章质感：直角 + 厚描边 */
+.btnPrimary, .btn.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1.5px solid var(--accent-ink);
+  border-radius: 3px;
+  letter-spacing: 1px;
+  box-shadow: 2px 2px 0 rgba(142,42,32,0.25);
+}
+.btnPrimary:hover, .btn.primary:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 rgba(142,42,32,0.25); }
+
+/* 卡片：纸片感，直角+细描边+右下硬阴影 */
+.card, .panel, .statCard {
+  border-radius: 4px;
+  border: 1px solid var(--line-2);
+  box-shadow: 3px 3px 0 rgba(28,43,42,0.06);
+}
+
+/* 首页数字：宋体大字，像旧海报的数字 */
+.statValue, .statNum {
+  font-family: var(--font-title);
+  color: var(--deep-teal);
+  letter-spacing: 0;
+}
+
+/* 徽章/标签：招牌配色轮转 */
+.tag, .badge, .chip { border-radius: 2px; letter-spacing: 0.5px; }
+
+/* 看板列头：像旧文件夹标签 */
+.boardCol > header, .boardColHead {
+  background: var(--panel-2);
+  border-bottom: 2px solid var(--line-2);
+  font-family: var(--font-title);
+}
+
+/* 原则区：做成手写便签的感觉 */
+.principles, .principleList {
+  background: repeating-linear-gradient(
+    180deg, transparent 0, transparent 27px, var(--line) 27px, var(--line) 28px);
+}

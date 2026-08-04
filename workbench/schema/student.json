@@ -1,0 +1,281 @@
+{
+  "_模板说明": "孩子的本地学习仓库。适合小学高年级到初中，孩子自己录入、家长也能看能改。生成后请把 workbench.name / owner 换成孩子的名字，把学科选项换成他实际在学的。",
+  "schemaVersion": "1.0.0",
+  "appVersion": "1.0.0",
+
+  "workbench": {
+    "id": "study-lab",
+    "name": "我的学习仓库",
+    "subtitle": "学过的、想不明白的、做出来的，都存在这儿",
+    "owner": "",
+    "theme": "warm",
+    "storage": "local"
+  },
+
+  "objects": [
+    {
+      "key": "project",
+      "label": "我在学什么",
+      "newLabel": "开一个新项目",
+      "kind": "action",
+      "icon": "🎯",
+      "titleField": "name",
+      "localFormat": "csv",
+      "fields": [
+        { "key": "name", "label": "在学什么", "type": "text", "required": true, "placeholder": "一本书、一个专题、一门课都行" },
+        { "key": "subject", "label": "学科", "type": "select",
+          "options": ["语文", "数学", "英语", "科学", "历史", "编程", "艺术", "体育", "其它"] },
+        { "key": "source", "label": "来自哪里", "type": "select",
+          "options": ["学校课内", "课外班", "自己想学", "爸妈建议", "书里看到"] },
+        { "key": "status", "label": "状态", "type": "select",
+          "options": ["想学", "在学", "学完了", "先放一放"], "default": "在学", "showOnCard": true },
+        { "key": "goal", "label": "学完之后我想能做到什么", "type": "longtext",
+          "placeholder": "写一件具体的事，比如「能自己看懂电路图」，别写「学好物理」",
+          "hint": "这一条最重要。目标越具体，越知道什么时候算学完了。" },
+        { "key": "progress", "label": "进度", "type": "progress", "showOnCard": true },
+        { "key": "started_at", "label": "开始日期", "type": "date" },
+        { "key": "link", "label": "相关链接", "type": "url" }
+      ],
+      "views": [
+        { "type": "board", "label": "看板", "groupBy": "status" },
+        { "type": "table", "label": "全部", "columns": ["name", "subject", "status", "progress", "started_at"] }
+      ]
+    },
+
+    {
+      "key": "log",
+      "label": "学习日志",
+      "newLabel": "记一条学习日志",
+      "kind": "record",
+      "icon": "📔",
+      "titleField": "title",
+      "localFormat": "markdown",
+      "fields": [
+        { "key": "title", "label": "标题", "type": "text", "required": true, "placeholder": "一句话说清今天弄明白了什么" },
+        { "key": "date", "label": "日期", "type": "date", "required": true },
+        { "key": "subject", "label": "学科", "type": "select",
+          "options": ["语文", "数学", "英语", "科学", "历史", "编程", "艺术", "体育", "其它"] },
+        { "key": "project", "label": "属于哪个项目", "type": "link", "target": "project" },
+        { "key": "minutes", "label": "用了多少分钟", "type": "number" },
+        { "key": "feeling", "label": "今天的感觉", "type": "select",
+          "options": ["很顺", "还行", "有点难", "卡住了"] },
+        { "key": "tags", "label": "标签", "type": "tags" },
+        { "key": "files", "label": "照片 / 文件", "type": "attachment" },
+        { "key": "body", "label": "写下来", "type": "longtext",
+          "placeholder": "今天学到的最关键的一点是什么？\n哪里一开始没懂，后来是怎么懂的？\n如果要讲给别人听，我会怎么讲？" }
+      ],
+      "views": [
+        { "type": "timeline", "label": "时间线", "dateField": "date" },
+        { "type": "calendar", "label": "月历", "dateField": "date" },
+        { "type": "table", "label": "表格", "columns": ["title", "date", "subject", "minutes", "feeling"] }
+      ]
+    },
+
+    {
+      "key": "mistake",
+      "label": "错题本",
+      "newLabel": "记一道错题",
+      "kind": "record",
+      "icon": "🔍",
+      "titleField": "title",
+      "localFormat": "csv",
+      "fields": [
+        { "key": "title", "label": "题目", "type": "text", "required": true, "placeholder": "抄一句题干，或者写「课本P42第3题」" },
+        { "key": "date", "label": "日期", "type": "date", "required": true },
+        { "key": "subject", "label": "学科", "type": "select",
+          "options": ["语文", "数学", "英语", "科学", "历史", "编程", "其它"] },
+        { "key": "photo", "label": "题目照片", "type": "attachment" },
+        { "key": "cause", "label": "为什么错", "type": "select",
+          "options": ["概念没懂", "没思路", "算错了", "看错题", "时间不够", "粗心", "背不出", "记混了"], "showOnCard": true },
+        { "key": "wrong", "label": "我当时是怎么想的", "type": "longtext",
+          "placeholder": "写你当时的想法，不是写正确答案。想清楚哪一步开始跑偏，比订正一遍有用得多。" },
+        { "key": "right", "label": "正确的思路", "type": "longtext",
+          "placeholder": "用自己的话写，别抄答案" },
+        { "key": "mastered", "label": "掌握了吗", "type": "select",
+          "options": ["还没", "有点会", "会了"], "default": "还没" },
+        { "key": "review_count", "label": "复习了几次", "type": "number", "default": 0 }
+      ],
+      "views": [
+        { "type": "board", "label": "掌握情况", "groupBy": "mastered" },
+        { "type": "table", "label": "全部", "columns": ["title", "subject", "cause", "mastered", "date"] },
+        { "type": "table", "label": "还没掌握", "filter": { "mastered": "还没" },
+          "columns": ["title", "subject", "cause", "date"] }
+      ]
+    },
+
+    {
+      "key": "question",
+      "label": "我的问题",
+      "newLabel": "提一个问题",
+      "kind": "record",
+      "icon": "❓",
+      "titleField": "title",
+      "localFormat": "csv",
+      "fields": [
+        { "key": "title", "label": "我想不明白的是", "type": "text", "required": true,
+          "placeholder": "为什么天是蓝的？为什么小数点要对齐？" },
+        { "key": "date", "label": "什么时候想到的", "type": "date", "required": true },
+        { "key": "area", "label": "属于哪方面", "type": "select",
+          "options": ["语文", "数学", "英语", "科学", "历史", "编程", "生活里", "其它"] },
+        { "key": "why", "label": "我为什么想问这个", "type": "longtext",
+          "placeholder": "是从哪本书、哪节课、哪件事里冒出来的？" },
+        { "key": "status", "label": "搞懂了吗", "type": "select",
+          "options": ["还没搞懂", "查到一些", "搞懂了"], "default": "还没搞懂" },
+        { "key": "answer", "label": "我现在的答案", "type": "longtext",
+          "placeholder": "用自己的话写。查到的先写来源，再写你听懂的部分。" },
+        { "key": "source", "label": "在哪查到的", "type": "url" }
+      ],
+      "views": [
+        { "type": "board", "label": "看板", "groupBy": "status" },
+        { "type": "list", "label": "还没搞懂", "filter": { "status": "还没搞懂" } },
+        { "type": "table", "label": "全部", "columns": ["title", "area", "status", "date"] }
+      ]
+    },
+
+    {
+      "key": "resource",
+      "label": "我的书架",
+      "newLabel": "加一本书",
+      "kind": "object",
+      "icon": "📚",
+      "titleField": "name",
+      "localFormat": "csv",
+      "fields": [
+        { "key": "name", "label": "名字", "type": "text", "required": true },
+        { "key": "kind", "label": "是什么", "type": "select",
+          "options": ["书", "课程", "视频", "网站", "工具", "博物馆/展览"] },
+        { "key": "subject", "label": "学科", "type": "select",
+          "options": ["语文", "数学", "英语", "科学", "历史", "编程", "艺术", "综合"] },
+        { "key": "status", "label": "状态", "type": "select",
+          "options": ["想看", "在看", "看完了", "弃了"], "default": "想看" },
+        { "key": "rating", "label": "我给几星", "type": "rating" },
+        { "key": "cover", "label": "封面 / 截图", "type": "attachment" },
+        { "key": "note", "label": "一句话推荐", "type": "longtext",
+          "placeholder": "如果推荐给同学，你会怎么说？" },
+        { "key": "link", "label": "链接", "type": "url" },
+        { "key": "finished_at", "label": "看完于", "type": "date" }
+      ],
+      "views": [
+        { "type": "gallery", "label": "书架", "imageField": "cover" },
+        { "type": "board", "label": "看板", "groupBy": "status" },
+        { "type": "table", "label": "全部", "columns": ["name", "kind", "subject", "status", "rating"] }
+      ]
+    },
+
+    {
+      "key": "mastery",
+      "label": "背诵进度",
+      "newLabel": "手动加一篇",
+      "kind": "object",
+      "icon": "📈",
+      "titleField": "title",
+      "localFormat": "csv",
+      "_说明": "这张表基本不用手动填——练完一次「今天要练」，它自己就更新了。「下次该练」是间隔重复算出来的：答对往后推，答错拉回来。",
+      "fields": [
+        { "key": "title", "label": "篇名", "type": "text", "required": true },
+        { "key": "item_id", "label": "篇目ID", "type": "text", "hidden": true,
+          "hint": "对应内容包里的 id，别手动改" },
+        { "key": "subject", "label": "学科", "type": "select",
+          "options": ["语文", "数学", "英语", "科学", "历史", "编程", "其它"] },
+        { "key": "grade", "label": "年级", "type": "text" },
+        { "key": "level", "label": "熟练度", "type": "select",
+          "options": ["还没", "有点会", "会了", "背熟了"], "default": "还没", "showOnCard": true },
+        { "key": "last_at", "label": "上次练习", "type": "date" },
+        { "key": "next_at", "label": "下次该练", "type": "date" },
+        { "key": "times", "label": "练了几次", "type": "number", "default": 0 },
+        { "key": "wrongs", "label": "累计错次", "type": "number", "default": 0 }
+      ],
+      "views": [
+        { "type": "board", "label": "熟练度", "groupBy": "level" },
+        { "type": "table", "label": "本周要背的", "sort": "next_at",
+          "columns": ["title", "level", "next_at", "last_at", "times"] },
+        { "type": "calendar", "label": "复习日历", "dateField": "next_at" },
+        { "type": "table", "label": "全部", "columns": ["title", "grade", "level", "times", "wrongs"] }
+      ]
+    },
+
+    {
+      "key": "review",
+      "label": "每周回头看",
+      "newLabel": "写这周的回头看",
+      "kind": "review",
+      "icon": "🔭",
+      "titleField": "title",
+      "localFormat": "markdown",
+      "fields": [
+        { "key": "title", "label": "这周叫什么", "type": "text", "required": true,
+          "placeholder": "给这一周起个名字，比如「终于搞懂了分数除法」" },
+        { "key": "date", "label": "日期", "type": "date", "required": true },
+        { "key": "mood", "label": "这周整体感觉", "type": "select",
+          "options": ["很有劲", "还行", "有点累", "不太想学"] },
+        { "key": "keywords", "label": "本周关键词", "type": "tags" },
+        { "key": "next", "label": "下周最想弄明白的一件事", "type": "text" },
+        { "key": "body", "label": "回头看看", "type": "longtext",
+          "placeholder": "这周我弄明白了什么？\n哪一次是我自己想出来的，不是别人告诉我的？\n哪里到现在还是不太确定？\n如果重来一次，我会怎么安排？" }
+      ],
+      "views": [
+        { "type": "timeline", "label": "时间线", "dateField": "date" },
+        { "type": "table", "label": "全部", "columns": ["title", "date", "mood", "next"] }
+      ]
+    }
+  ],
+
+  "practice": {
+    "_说明": "学科练习。出题、判分、排复习全在本地跑，不联网不调模型。理解题机器不判分，只能孩子自己对照参考答案判。",
+    "packs": ["语文-古诗文-四五年级"],
+    "subject": "语文",
+    "dailyNew": 1,
+    "reviewMax": 6,
+    "mastery": "mastery",
+    "log": "log",
+    "mistake": "mistake",
+    "masteryFields": {
+      "title": "title", "itemId": "item_id", "subject": "subject", "grade": "grade",
+      "level": "level", "lastAt": "last_at", "nextAt": "next_at", "times": "times", "wrongs": "wrongs"
+    },
+    "logFields": {
+      "title": "title", "date": "date", "subject": "subject",
+      "minutes": "minutes", "feeling": "feeling", "tags": "tags", "body": "body"
+    },
+    "mistakeFields": {
+      "title": "title", "date": "date", "subject": "subject",
+      "cause": "cause", "wrong": "wrong", "right": "right", "mastered": "mastered"
+    }
+  },
+
+  "home": {
+    "greeting": "今天弄明白了什么？",
+    "subtitle": "记下来的，才是真的学到了",
+    "quickActions": [
+      { "object": "log", "label": "记一条学习日志", "icon": "📔" },
+      { "object": "mistake", "label": "记一道错题", "icon": "🔍" },
+      { "object": "question", "label": "提一个问题", "icon": "❓" },
+      { "object": "resource", "label": "加一本书", "icon": "📚" }
+    ],
+    "stats": [
+      { "label": "本周记了几条", "object": "log", "agg": "count", "range": "thisWeek" },
+      { "label": "本周学习分钟", "object": "log", "agg": "sum", "field": "minutes", "range": "thisWeek" },
+      { "label": "还没搞懂的问题", "object": "question", "agg": "count",
+        "filter": { "status": "还没搞懂" }, "range": "all" },
+      { "label": "还没掌握的错题", "object": "mistake", "agg": "count",
+        "filter": { "mastered": "还没" }, "range": "all" },
+      { "label": "在学的项目", "object": "project", "agg": "count",
+        "filter": { "status": "在学" }, "range": "all" },
+      { "label": "背熟了几篇", "object": "mastery", "agg": "count",
+        "filter": { "level": "背熟了" }, "range": "all" }
+    ],
+    "panels": [
+      { "type": "recent", "object": "log", "label": "最近的学习日志", "limit": 5 },
+      { "type": "recent", "object": "question", "label": "等着我搞懂的问题",
+        "filter": { "status": "还没搞懂" }, "limit": 5 },
+      { "type": "recent", "object": "project", "label": "在学的项目",
+        "filter": { "status": "在学" }, "limit": 5 }
+    ],
+    "principles": [
+      "能用自己的话讲出来，才算真的懂了",
+      "错题的重点是「我当时怎么想的」，不是抄一遍正确答案",
+      "想不明白的先记下来，不用马上有答案",
+      "今天只学了十分钟，也要记——记下来才看得见自己在走"
+    ]
+  }
+}

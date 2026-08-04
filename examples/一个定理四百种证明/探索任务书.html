@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>初二数学探索任务书 · 一个定理，四百种证明</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #222; background: #f5f5f2; line-height: 1.7; }
+  .toolbar { padding: 14px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; color: #666; line-height: 1.7; }
+  .page { max-width: 190mm; margin: 8mm auto; padding: 14mm 16mm; background: #fff; border: 1px solid #e0e0dc; min-height: 260mm; page-break-after: always; position: relative; }
+  .mission-tag { display: inline-block; background: #26215C; color: #fff; padding: 2px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  h1 { font-family: "Songti SC", "SimSun", serif; font-size: 30px; margin: 8px 0; }
+  h2 { font-family: "Songti SC", "SimSun", serif; font-size: 22px; margin: 4px 0 10px; }
+  .brief { background: #f4f3ee; border-left: 4px solid #26215C; padding: 10px 14px; margin: 10px 0 14px; font-size: 14.5px; }
+  .deliver { font-size: 13px; color: #555; margin: 8px 0 14px; }
+  .deliver span { display: inline-block; margin-right: 14px; }
+  .q { font-size: 15px; font-weight: 600; margin: 14px 0 6px; }
+  .hint { font-size: 12.5px; color: #888; margin: -2px 0 6px; }
+  .lines { border: 1px solid #ddd; border-radius: 6px; background: repeating-linear-gradient(to bottom, #fff 0, #fff 26px, #e3e3de 26px, #e3e3de 27px); }
+  .lines.h2 { height: 54px; } .lines.h3 { height: 81px; } .lines.h4 { height: 108px; } .lines.h5 { height: 135px; } .lines.h6 { height: 162px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0 12px; }
+  th, td { border: 1px solid #ccc; padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { background: #f4f3ee; font-weight: 600; }
+  td.blank { height: 34px; }
+  .cover { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .cover h1 { font-size: 40px; margin: 18px 0 6px; }
+  .cover .sub { font-size: 16px; color: #666; letter-spacing: 4px; }
+  .cover .field { font-size: 17px; margin: 10px auto; }
+  .cover .field u { display: inline-block; min-width: 140px; border-bottom: 1px solid #333; text-decoration: none; }
+  .oath { max-width: 126mm; margin: 26px auto 0; text-align: left; background: #f4f3ee; padding: 16px 20px; border-radius: 8px; font-size: 14.5px; }
+  .footer-num { position: absolute; bottom: 8mm; right: 16mm; font-size: 11px; color: #aaa; }
+  .checkbox { display: inline-block; width: 13px; height: 13px; border: 1.5px solid #666; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+  ul.plain { list-style: none; } ul.plain li { margin: 5px 0; font-size: 14px; }
+  .menu { font-size: 14px; margin: 6px 0 12px; }
+  .menu li { margin: 5px 0 5px 18px; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .page { border: none; margin: 0 auto; min-height: auto; }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">打印：Cmd+P（或 Ctrl+P），A4，共 12 页。给小侦探的建议用法：<b>一次只做一个任务，做完再翻下一页</b>。这本册子里没有标准答案——答案由你自己找出来，证据说了算。</div>
+
+<!-- ========== 第 1 页 · 封面 ========== -->
+<div class="page cover">
+  <div class="sub">初二数学探索任务书 · 第四号案件</div>
+  <h1>一个定理，四百种证明</h1>
+  <p style="font-size:15px;color:#666;">一个数学老师也不一定讲得清的真实谜题</p>
+  <div style="margin-top:28px;">
+    <div class="field">首席大侦探：<u></u></div>
+    <div class="field">侦探搭档（可空缺）：<u></u></div>
+    <div class="field">开工日期：<u></u>　结案日期：<u></u></div>
+  </div>
+  <div class="oath">
+    <b>大侦探守则</b><br>
+    一、猜想可以大胆离谱，但结论要有证据或数据撑腰。<br>
+    二、找证据的方法我自己挑：摆卡片、动手剪、上网查、问 AI、问老师问家长……都是侦探的本事。<br>
+    三、说"我不知道"不丢人；说"我猜是……我去查查"，特别酷。<br>
+    四、这是一个很酷的侦探项目，我就是勾股大侦探。
+  </div>
+  <p class="hint" style="margin-top:22px;">全套装备：18 张勾股证明证据卡（探究版）· 一个密封信封（没写完任务 6 的预测之前不许我自己拆，这是我给自己定的规矩）· 一把剪刀和几张废纸</p>
+</div>
+
+<!-- ========== 第 2 页 · 任务 0 ========== -->
+<div class="page">
+  <span class="mission-tag">任务 0 · 接案</span>
+  <h2>这案子哪里不对劲？</h2>
+  <div class="brief">
+    勾股定理，你八年级学的那个 a²+b²=c²。<br>
+    它是数学史上被证明次数最多的定理——有记载的超过三百种，今天常说"四百多种"。<br>
+    证明过它的人里有：中国的赵爽和刘徽，希腊的欧几里得，印度的婆什迦罗（他的证明只写了一个词："看！"），还有一位<b>美国总统</b>，加菲尔德，1876 年。<br>
+    一道题，证明一次不就完了吗？<b>为什么最聪明的人反复证了几百次？他们到底图什么？</b><br>
+    顺便说：这个问题的答案，可能正好解释你心里那句"答案我都看出来了，为什么还要写一堆理由"。
+  </div>
+  <div class="deliver"><span><i class="checkbox"></i>至少写下 2 个大胆猜想</span></div>
+  <div class="q">我的猜想一：他们反复证了几百次，可能是因为……</div>
+  <div class="lines h3"></div>
+  <div class="q">我的猜想二：</div>
+  <div class="lines h3"></div>
+  <div class="q">我的猜想三（有就写）：</div>
+  <div class="lines h3"></div>
+  <div class="q" style="margin-top:16px;">顺手记一句真心话：数学题"看出答案"和"写出理由"，你觉得哪个更重要？为什么？</div>
+  <div class="lines h3"></div>
+  <p class="hint" style="margin-top:10px;">猜想不用对。后面每个任务都会用证据检验它们——被自己推翻的猜想，是大侦探的勋章。这句真心话结案时会再拿出来看一次。</p>
+  <div class="footer-num">任务书 · 2</div>
+</div>
+
+<!-- ========== 第 3 页 · 任务 1 ========== -->
+<div class="page">
+  <span class="mission-tag">任务 1 · 清点证据</span>
+  <h2>先数清楚，再谈观点</h2>
+  <div class="brief">你会拿到 18 张勾股证明证据卡（探究版）。第一件事：像清点案发现场一样，把它们数清楚。卡片左边的色条告诉你这个做法来自哪个文明、哪个年代——封面上有图例。</div>
+  <div class="deliver"><span><i class="checkbox"></i>文明统计表</span><span><i class="checkbox"></i>时间跨度</span><span><i class="checkbox"></i>一条让你意外的发现</span></div>
+  <div class="q">一、几个文明 / 地区贡献过做法？各有几张？</div>
+  <table>
+    <tr><th style="width:38%">文明 / 年代区间（看色条）</th><th style="width:14%">几张</th><th>是哪几张（写编号就行）</th></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+  </table>
+  <div class="q">二、时间跨度</div>
+  <table>
+    <tr><th style="width:34%">最早的一张是 No.</th><td></td><th style="width:16%">年代</th><td></td></tr>
+    <tr><th>最晚的一张是 No.</th><td></td><th>年代</th><td></td></tr>
+    <tr><th>最早到最晚，大约相差</th><td colspan="3">　　　　　　　　　　年</td></tr>
+  </table>
+  <div class="q">三、这 18 张里，有没有哪一张让你觉得"它跟别的不太一样"？是哪张，哪里不一样？</div>
+  <div class="lines h3"></div>
+  <div class="q">四、数完之后，最让我意外的一件事：</div>
+  <div class="lines h3"></div>
+  <div class="footer-num">任务书 · 3</div>
+</div>
+
+<!-- ========== 第 4 页 · 任务 2 ========== -->
+<div class="page">
+  <span class="mission-tag">任务 2 · 发明你的分类法</span>
+  <h2>如果这 18 种做法归你管</h2>
+  <div class="brief">这一关有两个动作。第一个：把 18 张卡摆一摆——<b>哪些做法"其实是一回事"？</b>想怎么分堆就怎么分堆，摆几种都行，然后选出你最得意的一种，<b>给每一堆起个名字</b>。（名字可以很随意，"剪来剪去派""硬算派"都算。）</div>
+  <div class="deliver"><span><i class="checkbox"></i>试过至少 2 种摆法</span><span><i class="checkbox"></i>「我的分类法」写在下面</span><span><i class="checkbox"></i>最美排行榜 + 评分标准</span></div>
+  <div class="q">动作一：我的分类法（堆名 + 这堆里有哪些卡的编号）</div>
+  <table>
+    <tr><th style="width:34%">这一堆叫……</th><th>里面住着（编号）</th></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+  </table>
+  <div class="q">最难安排的一张是 No.____，因为：</div>
+  <div class="lines h2"></div>
+  <div class="q">动作二：最美证明排行榜（前 3 名）</div>
+  <table>
+    <tr><th style="width:14%">名次</th><th style="width:30%">哪一张</th><th>凭什么进榜</th></tr>
+    <tr><th>第 1 名</th><td class="blank"></td><td></td></tr>
+    <tr><th>第 2 名</th><td class="blank"></td><td></td></tr>
+    <tr><th>第 3 名</th><td class="blank"></td><td></td></tr>
+  </table>
+  <div class="q">我的评分标准是什么？（"漂亮"到底指什么：短？好懂？意外？想拿给别人看？——写下来才算标准）</div>
+  <div class="lines h3"></div>
+  <div class="footer-num">任务书 · 4</div>
+</div>
+
+<!-- ========== 第 5 页 · 任务 3 ========== -->
+<div class="page">
+  <span class="mission-tag">任务 3 · 对照专家</span>
+  <h2>数学家也给它们分过类</h2>
+  <div class="brief">现在可以领取<b>完整版卡片</b>了——每张卡多了一栏"数学家的分类"。把数学家的分法和你自己那张分类表摆在一起比。</div>
+  <div class="deliver"><span><i class="checkbox"></i>找到英雄所见略同之处</span><span><i class="checkbox"></i>找到分歧并给出解释</span><span><i class="checkbox"></i>回头审判任务 0 的猜想</span></div>
+  <div class="q">一、我们想到一块儿去了！（我的哪一堆 ≈ 数学家的哪一类）</div>
+  <div class="lines h3"></div>
+  <div class="q">二、分歧最大的地方（数学家的哪种分法让我意外，或者我分对了他们没分开）</div>
+  <div class="lines h3"></div>
+  <div class="q">三、重头戏：把 18 张卡的"数学家的分类"一栏全读一遍。<br>
+  <span style="font-weight:400;">有几张卡的这一栏，写的<b>根本不是某种"证明方法"</b>。是哪几张？它们那一栏写的是什么？</span></div>
+  <table>
+    <tr><th style="width:26%">编号</th><th>那一栏写的是</th></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+  </table>
+  <div class="q">四、那么——它们为什么不算证明？（这可能是整个案子最值钱的一句话，慢慢写）</div>
+  <div class="lines h4"></div>
+  <div class="q">五、回看任务 0 的猜想：哪个站住了？哪个被推翻了？被什么推翻的？</div>
+  <div class="lines h3"></div>
+  <div class="footer-num">任务书 · 5</div>
+</div>
+
+<!-- ========== 第 6 页 · 任务 4 ========== -->
+<div class="page">
+  <span class="mission-tag">任务 4 · 你来当主编</span>
+  <h2>出版社请你编下一版数学课本</h2>
+  <div class="brief">出版社要出新版八年级数学书，勾股定理这一节<b>只放得下 3 种证明</b>，聘你当主编。更麻烦的是：出版社要求这 3 种分别照顾三类同学——<b>数学好的、怕数学的、爱动手的</b>。一人一种，你来分配。</div>
+  <div class="deliver"><span><i class="checkbox"></i>三种选定并写理由</span><span><i class="checkbox"></i>落选感言</span></div>
+  <table>
+    <tr><th style="width:26%">这一种给谁</th><th style="width:24%">我选 No.____（名称）</th><th>选它的理由（这一类同学为什么吃这一套）</th></tr>
+    <tr><th>数学好的同学</th><td class="blank" style="height:56px"></td><td></td></tr>
+    <tr><th>怕数学的同学</th><td class="blank" style="height:56px"></td><td></td></tr>
+    <tr><th>爱动手的同学</th><td class="blank" style="height:56px"></td><td></td></tr>
+  </table>
+  <div class="q">落选感言：我忍痛淘汰了 No.____《____________》，它其实很棒，但是：</div>
+  <div class="lines h3"></div>
+  <div class="q">主编附言：如果只能留一种，让全世界所有同学都学这一种，你留哪种？为什么？</div>
+  <div class="lines h3"></div>
+  <p class="hint">提示：你现在做的事，和真实教材编写组做的事一模一样。他们也要吵架。</p>
+  <div class="footer-num">任务书 · 6</div>
+</div>
+
+<!-- ========== 第 7 页 · 任务 5 ========== -->
+<div class="page">
+  <span class="mission-tag">任务 5 · 关系网</span>
+  <h2>做法和做法是有亲戚的</h2>
+  <div class="brief">18 张卡不是 18 个孤岛。有的其实是同一个想法换了个样子，有的走的是完全不同的路数。把关系网找出来。</div>
+  <div class="deliver"><span><i class="checkbox"></i>三对"其实是一回事"</span><span><i class="checkbox"></i>两大门派对比</span><span><i class="checkbox"></i>一组关键辨析</span></div>
+  <div class="q">一、我找到的三对"其实是一回事"</div>
+  <table>
+    <tr><th style="width:38%">这两张（编号或名称）</th><th>它们的亲戚关系是（同一个想法的什么变形？）</th></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+    <tr><td class="blank"></td><td></td></tr>
+  </table>
+  <div class="q">二、门派对决：中国队（赵爽、刘徽）VS 希腊队（欧几里得）</div>
+  <table>
+    <tr><th style="width:26%"></th><th>中国队：赵爽 / 刘徽</th><th>希腊队：欧几里得</th></tr>
+    <tr><th>他们靠什么让你信</th><td class="blank"></td><td></td></tr>
+    <tr><th>看懂它需要什么</th><td class="blank"></td><td></td></tr>
+    <tr><th>我更喜欢哪一队，为什么</th><td class="blank" colspan="2"></td></tr>
+  </table>
+  <div class="q">三、关键辨析：把 No.13（3-4-5 实测）和 No.01（赵爽弦图）并排放。<br>
+  <span style="font-weight:400;">它们都让人相信 a²+b²=c²。但它们差在哪？请说清楚。</span></div>
+  <div class="lines h4"></div>
+  <div class="footer-num">任务书 · 7</div>
+</div>
+
+<!-- ========== 第 8 页 · 任务 6 ========== -->
+<div class="page">
+  <span class="mission-tag">任务 6 · 预测检验</span>
+  <h2>真正的规律，能预测未来</h2>
+  <div class="brief">你已经研究出了"数学家为什么要反复证一个定理"。科学家的规矩是：<b>规律必须能预测</b>。现在预测：<b>高中数学里，勾股定理还会出现吗？会以什么面目出现？</b>写完之后，才可以拆开那个密封信封对答案。</div>
+  <div class="deliver"><span><i class="checkbox"></i>预测先写完</span><span><i class="checkbox"></i>再拆信封</span><span><i class="checkbox"></i>记录命中与意外</span></div>
+  <div class="q">我的预测（越具体越好：会出现在哪些地方？换什么名字？还是 a²+b²=c² 的样子吗？）</div>
+  <div class="lines h6"></div>
+  <div class="q">拆封之后——我命中了：</div>
+  <div class="lines h3"></div>
+  <div class="q">完全没想到的是（意外往往藏着新规律）：</div>
+  <div class="lines h4"></div>
+  <div class="q">所以我要给自己的规律加一条修正：</div>
+  <div class="lines h2"></div>
+  <div class="footer-num">任务书 · 8</div>
+</div>
+
+<!-- ========== 第 9 页 · 任务 7 ========== -->
+<div class="page">
+  <span class="mission-tag">任务 7 · 你来当老师</span>
+  <h2>能教会别人，才算真的懂</h2>
+  <div class="brief">找一个小学五年级左右的孩子（弟弟妹妹、邻居、同学的弟弟都行；实在找不到，就找一个"自称早忘光了"的大人）。你的任务：让他真的相信并且看懂 a²+b²=c² 是怎么回事。<br>
+  <b>挑战规则（这一关最好玩的地方）：全程不用字母、不写公式。</b>你只有图、剪刀、纸、实物。</div>
+  <div class="deliver"><span><i class="checkbox"></i>教法设计好</span><span><i class="checkbox"></i>真的教了一次</span><span><i class="checkbox"></i>检验了他学会没有</span></div>
+  <div class="q">我的学生是：____________　我打算主要用第 ____ 号做法改造成教法</div>
+  <div class="q">我的教法步骤（至少三步，写成"我先……然后……最后……"）</div>
+  <div class="lines h5"></div>
+  <div class="q">我怎么检验他真的懂了？（问什么问题？让他自己做什么？——注意：让他背出 a²+b²=c² 不算）</div>
+  <div class="lines h3"></div>
+  <div class="q">教完之后的实况：哪招管用？哪招失灵？他哪句话让我意外？</div>
+  <div class="lines h4"></div>
+  <div class="footer-num">任务书 · 9</div>
+</div>
+
+<!-- ========== 第 10 页 · 任务 8 ========== -->
+<div class="page">
+  <span class="mission-tag">任务 8 · 「啊哈时刻」卡</span>
+  <h2>看懂的那一秒，和看不懂的那半小时</h2>
+  <div class="brief">这一关不统计、不推理，只记录你自己的脑子。<br>
+  顺便说一件事：连大数学家都在为"怎么讲清楚"发愁——有人写下长长的严格推导，一步配一个理由；有人干脆画完图，旁边只写了一个词。<b>"怎么让别人看懂"从来都是个难题，不是你一个人的难题。</b></div>
+  <div class="deliver"><span><i class="checkbox"></i>至少两张"啊哈"</span><span><i class="checkbox"></i>至少一张"没懂"</span></div>
+  <div class="q">「啊，原来是这样！」——哪一张让我有这种感觉？那一秒我脑子里发生了什么？</div>
+  <table>
+    <tr><th style="width:26%">哪一张</th><th>我"啊哈"的那一下，是因为看见了什么</th></tr>
+    <tr><td style="height:58px"></td><td></td></tr>
+    <tr><td style="height:58px"></td><td></td></tr>
+  </table>
+  <div class="q">「看了半天没懂」——哪一张？我卡在哪一步？我打算怎么办（放着？换个讲法？去查？）</div>
+  <table>
+    <tr><th style="width:26%">哪一张</th><th>卡在哪一步 + 我的下一步打算</th></tr>
+    <tr><td style="height:58px"></td><td></td></tr>
+    <tr><td style="height:58px"></td><td></td></tr>
+  </table>
+  <div class="q">最后一句：数学里"看懂了"和"证明了"，对你来说是同一件事吗？</div>
+  <div class="lines h3"></div>
+  <div class="footer-num">任务书 · 10</div>
+</div>
+
+<!-- ========== 第 11 页 · 任务 9 ========== -->
+<div class="page">
+  <span class="mission-tag">任务 9 · 二创工坊</span>
+  <h2>把证明做成你的作品</h2>
+  <div class="brief">选至少 2 件来做（第 5 件是最高难度加分项，做出来直接封"少年数学家"）。</div>
+  <ol class="menu">
+    <li><b>剪拼教具</b>：用卡纸把赵爽弦图或青朱出入图做成能真的拼来拼去的一套零件</li>
+    <li><b>证明动画</b>：手机拍定格动画，或者用任何工具做一段 15 秒的"面积怎么搬家"</li>
+    <li><b>给加菲尔德总统写一封信</b>：告诉这位 1876 年的国会议员，你怎么评价他的梯形证明</li>
+    <li><b>AI 生图</b>：让 AI 画"赵爽和欧几里得吵架"——提示词自己写，画错了回卡片上找证据改提示词，重画</li>
+    <li><b>发明第 401 种证明</b>：可以是把两种做法拼在一起的新走法，也可以是全新的。哪怕失败了也写下来，附上"我卡在哪"</li>
+  </ol>
+  <table>
+    <tr><th style="width:22%">作品形式</th><th style="width:20%">用了哪张卡</th><th>制作人说明：我为什么这样处理（哪一步让我做了这个决定）</th></tr>
+    <tr><td style="height:56px"></td><td></td><td></td></tr>
+    <tr><td style="height:56px"></td><td></td><td></td></tr>
+    <tr><td style="height:56px"></td><td></td><td></td></tr>
+  </table>
+  <div class="q">做作品的时候，我重新看明白的一个细节：</div>
+  <div class="lines h4"></div>
+  <p class="hint">AI 只当画笔和摄像机，不当解题人——"让 AI 给我解释这个证明"这个用法这次不开放，因为那会把这一关最好玩的部分让给机器。</p>
+  <div class="footer-num">任务书 · 11</div>
+</div>
+
+<!-- ========== 第 12 页 · 任务 10 ========== -->
+<div class="page">
+  <span class="mission-tag">任务 10 · 结案发布会</span>
+  <h2>公布你的破案报告</h2>
+  <div class="brief">开一场发布会：形式你定（海报 / 演讲 / 视频 / 一场"数学脱口秀"）。硬性要求只有三条：有数据、有你总结的规则清单、有一个"我最得意的发现"。观众只许提问，不许纠正。</div>
+  <div class="deliver"><span><i class="checkbox"></i>数据</span><span><i class="checkbox"></i>规则清单</span><span><i class="checkbox"></i>最得意的发现</span><span><i class="checkbox"></i>发布会开完</span></div>
+  <div class="q">破案结论：数学家为什么要给一个定理证四百次？（用你自己的话）</div>
+  <div class="lines h4"></div>
+  <div class="q">我总结的规则清单（关于"证明到底是什么/图什么"，几条写几条）</div>
+  <div class="lines h5"></div>
+  <div class="q">我最得意的一个发现：</div>
+  <div class="lines h2"></div>
+  <div class="q">结案最后两问（想怎么答就怎么答，没有标准答案）</div>
+  <div class="q" style="font-weight:400;">① 研究完这 18 张卡，你觉得数学到底在研究什么？</div>
+  <div class="lines h3"></div>
+  <div class="q" style="font-weight:400;">② 那你觉得，学数学是在学什么？</div>
+  <div class="lines h3"></div>
+  <p class="hint" style="margin-top:12px;">把这两个答案拍照存起来。一年以后再答一次，和今天的比一比——那就是你长大的证据。<br>再翻回任务 0 那句真心话看看："看出答案"和"写出理由"，你现在还是那个想法吗？</p>
+  <div class="footer-num">任务书 · 12</div>
+</div>
+
+</body>
+</html>

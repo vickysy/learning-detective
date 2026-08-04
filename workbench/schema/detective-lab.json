@@ -1,0 +1,793 @@
+{
+  "schemaVersion": "1.0.0",
+  "appVersion": "1.0.0",
+  "workbench": {
+    "id": "study-lab",
+    "name": "我的学习台",
+    "subtitle": "自己的地盘，自己布置",
+    "owner": "",
+    "theme": "hkretro",
+    "storage": "local"
+  },
+  "objects": [
+    {
+      "key": "project",
+      "label": "我在学什么",
+      "kind": "action",
+      "icon": "🎯",
+      "titleField": "name",
+      "newLabel": "开一个新课题",
+      "localFormat": "csv",
+      "defaults": {
+        "started_at": "@today"
+      },
+      "fields": [
+        {
+          "key": "name",
+          "label": "课题",
+          "type": "text",
+          "required": true,
+          "placeholder": "一个案子、一本字帖、一个专题都行"
+        },
+        {
+          "key": "subject",
+          "label": "学科",
+          "type": "select",
+          "options": [
+            "语文",
+            "数学",
+            "英语",
+            "物理",
+            "综合",
+            "其它"
+          ]
+        },
+        {
+          "key": "kind",
+          "label": "类型",
+          "type": "select",
+          "options": [
+            "大侦探课题",
+            "练字帖",
+            "诊断测评",
+            "日常练习",
+            "自己想学"
+          ]
+        },
+        {
+          "key": "status",
+          "label": "状态",
+          "type": "select",
+          "options": [
+            "想学",
+            "在学",
+            "学完了",
+            "先放一放"
+          ],
+          "default": "想学",
+          "showOnCard": true
+        },
+        {
+          "key": "progress",
+          "label": "进度",
+          "type": "progress",
+          "showOnCard": true
+        },
+        {
+          "key": "goal",
+          "label": "学完之后我能做到什么",
+          "type": "longtext",
+          "placeholder": "写一件具体的事，比如「能自己看出课本按什么排诗」，别写「学好语文」",
+          "hint": "越具体，越知道什么时候算学完了。"
+        },
+        {
+          "key": "started_at",
+          "label": "开始日期",
+          "type": "date"
+        },
+        {
+          "key": "finished_at",
+          "label": "完成日期",
+          "type": "date"
+        }
+      ],
+      "views": [
+        {
+          "type": "board",
+          "label": "看板",
+          "groupBy": "status"
+        },
+        {
+          "type": "table",
+          "label": "全部",
+          "columns": [
+            "name",
+            "subject",
+            "kind",
+            "status",
+            "progress",
+            "started_at"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "log",
+      "label": "学习日志",
+      "kind": "record",
+      "icon": "📔",
+      "titleField": "title",
+      "newLabel": "记一条学习日志",
+      "localFormat": "markdown",
+      "defaults": {
+        "date": "@today"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "placeholder": "一句话说清今天弄明白了什么"
+        },
+        {
+          "key": "date",
+          "label": "日期",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "subject",
+          "label": "学科",
+          "type": "select",
+          "options": [
+            "语文",
+            "数学",
+            "英语",
+            "物理",
+            "综合",
+            "其它"
+          ]
+        },
+        {
+          "key": "project",
+          "label": "属于哪个课题",
+          "type": "link",
+          "target": "project"
+        },
+        {
+          "key": "minutes",
+          "label": "用了多少分钟",
+          "type": "number"
+        },
+        {
+          "key": "feeling",
+          "label": "今天的感觉",
+          "type": "select",
+          "options": [
+            "很顺",
+            "还行",
+            "有点难",
+            "卡住了"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "标签",
+          "type": "tags"
+        },
+        {
+          "key": "photo",
+          "label": "照片 / 作品",
+          "type": "attachment"
+        },
+        {
+          "key": "body",
+          "label": "写下来",
+          "type": "longtext",
+          "placeholder": "今天最关键的一点是什么？\n哪里一开始没懂，后来怎么懂的？\n如果讲给别人听，我会怎么讲？"
+        }
+      ],
+      "views": [
+        {
+          "type": "timeline",
+          "label": "时间线",
+          "dateField": "date"
+        },
+        {
+          "type": "calendar",
+          "label": "月历",
+          "dateField": "date"
+        },
+        {
+          "type": "table",
+          "label": "表格",
+          "columns": [
+            "title",
+            "date",
+            "subject",
+            "minutes",
+            "feeling"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mistake",
+      "label": "错题本",
+      "kind": "record",
+      "icon": "🔍",
+      "titleField": "title",
+      "newLabel": "记一个错字 / 错题",
+      "localFormat": "csv",
+      "defaults": {
+        "date": "@today"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "label": "错的是什么",
+          "type": "text",
+          "required": true,
+          "placeholder": "一个字、一个词，或者「课本P42第3题」"
+        },
+        {
+          "key": "date",
+          "label": "日期",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "kind",
+          "label": "类别",
+          "type": "select",
+          "options": [
+            "错字",
+            "默写错",
+            "阅读题",
+            "计算题",
+            "其它"
+          ],
+          "showOnCard": true
+        },
+        {
+          "key": "subject",
+          "label": "学科",
+          "type": "select",
+          "options": [
+            "语文",
+            "数学",
+            "英语",
+            "物理",
+            "其它"
+          ]
+        },
+        {
+          "key": "cause",
+          "label": "为什么错",
+          "type": "select",
+          "options": [
+            "不会",
+            "会但写不出",
+            "不懂套路",
+            "粗心 / 写错字",
+            "背不出",
+            "记混了"
+          ],
+          "showOnCard": true,
+          "hint": "前四类是我们的错因分类，补法完全不同；后两类是古诗默写练习自动记的。"
+        },
+        {
+          "key": "wrong",
+          "label": "我当时写成了什么 / 怎么想的",
+          "type": "longtext",
+          "placeholder": "写你当时的想法，不是写正确答案。想清楚哪一步开始跑偏，比订正一遍有用得多。"
+        },
+        {
+          "key": "right",
+          "label": "正确的是",
+          "type": "longtext",
+          "placeholder": "用自己的话写，别抄答案"
+        },
+        {
+          "key": "photo",
+          "label": "照片",
+          "type": "attachment"
+        },
+        {
+          "key": "mastered",
+          "label": "掌握了吗",
+          "type": "select",
+          "options": [
+            "还没",
+            "有点会",
+            "会了"
+          ],
+          "default": "还没"
+        },
+        {
+          "key": "times",
+          "label": "练了几次",
+          "type": "number",
+          "default": 0
+        }
+      ],
+      "views": [
+        {
+          "type": "board",
+          "label": "掌握情况",
+          "groupBy": "mastered"
+        },
+        {
+          "type": "table",
+          "label": "还没掌握",
+          "filter": {
+            "mastered": "还没"
+          },
+          "columns": [
+            "title",
+            "kind",
+            "cause",
+            "date"
+          ]
+        },
+        {
+          "type": "table",
+          "label": "全部",
+          "columns": [
+            "title",
+            "kind",
+            "subject",
+            "cause",
+            "mastered",
+            "date"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mastery",
+      "label": "背诵进度",
+      "kind": "object",
+      "icon": "📜",
+      "titleField": "title",
+      "newLabel": "手动加一篇",
+      "localFormat": "csv",
+      "fields": [
+        {
+          "key": "title",
+          "label": "篇名",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "item_id",
+          "label": "篇目ID",
+          "type": "text",
+          "hidden": true,
+          "hint": "对应内容包里的 id，别手动改"
+        },
+        {
+          "key": "subject",
+          "label": "学科",
+          "type": "select",
+          "options": [
+            "语文",
+            "数学",
+            "英语",
+            "其它"
+          ]
+        },
+        {
+          "key": "grade",
+          "label": "年级",
+          "type": "text"
+        },
+        {
+          "key": "level",
+          "label": "熟练度",
+          "type": "select",
+          "options": [
+            "还没",
+            "有点会",
+            "会了",
+            "背熟了"
+          ],
+          "default": "还没",
+          "showOnCard": true
+        },
+        {
+          "key": "last_at",
+          "label": "上次练习",
+          "type": "date"
+        },
+        {
+          "key": "next_at",
+          "label": "下次该练",
+          "type": "date"
+        },
+        {
+          "key": "times",
+          "label": "练了几次",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "key": "wrongs",
+          "label": "累计错次",
+          "type": "number",
+          "default": 0
+        }
+      ],
+      "views": [
+        {
+          "type": "board",
+          "label": "熟练度",
+          "groupBy": "level"
+        },
+        {
+          "type": "table",
+          "label": "该练的",
+          "sort": "next_at",
+          "columns": [
+            "title",
+            "level",
+            "next_at",
+            "last_at",
+            "times"
+          ]
+        },
+        {
+          "type": "calendar",
+          "label": "复习日历",
+          "dateField": "next_at"
+        },
+        {
+          "type": "table",
+          "label": "全部",
+          "columns": [
+            "title",
+            "grade",
+            "level",
+            "times",
+            "wrongs"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "review",
+      "label": "每周回头看",
+      "kind": "review",
+      "icon": "🗓",
+      "titleField": "title",
+      "newLabel": "写这周的回头看",
+      "localFormat": "markdown",
+      "defaults": {
+        "date": "@today"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "label": "这周叫什么",
+          "type": "text",
+          "required": true,
+          "placeholder": "给这一周起个名字，比如「终于看懂课本怎么选诗」"
+        },
+        {
+          "key": "date",
+          "label": "日期",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "mood",
+          "label": "这周整体感觉",
+          "type": "select",
+          "options": [
+            "很有劲",
+            "还行",
+            "有点累",
+            "不太想学"
+          ]
+        },
+        {
+          "key": "keywords",
+          "label": "本周关键词",
+          "type": "tags"
+        },
+        {
+          "key": "next",
+          "label": "下周最想弄明白的一件事",
+          "type": "text"
+        },
+        {
+          "key": "body",
+          "label": "回头看看",
+          "type": "longtext",
+          "placeholder": "这周我弄明白了什么？\n哪一次是我自己想出来的，不是别人告诉我的？\n哪里到现在还是不太确定？\n如果重来一次，我会怎么安排？"
+        }
+      ],
+      "views": [
+        {
+          "type": "timeline",
+          "label": "时间线",
+          "dateField": "date"
+        },
+        {
+          "type": "table",
+          "label": "全部",
+          "columns": [
+            "title",
+            "date",
+            "mood",
+            "next"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "desk",
+      "label": "我的书桌",
+      "kind": "object",
+      "icon": "📌",
+      "titleField": "name",
+      "newLabel": "贴一张照片",
+      "localFormat": "csv",
+      "fields": [
+        {
+          "key": "name",
+          "label": "叫什么",
+          "type": "text",
+          "required": true,
+          "placeholder": "给这张图起个名，比如「我的偶像」"
+        },
+        {
+          "key": "kind",
+          "label": "贴哪儿",
+          "type": "select",
+          "options": [
+            "贴纸",
+            "背景"
+          ],
+          "default": "贴纸",
+          "showOnCard": true,
+          "hint": "「背景」会铺满整个书桌，同一时间只用最新的那张。"
+        },
+        {
+          "key": "img",
+          "label": "图片",
+          "type": "attachment",
+          "hint": "选你电脑里的图片。图片只存在这台电脑上，不会上传到任何地方。"
+        },
+        {
+          "key": "note",
+          "label": "写一句话",
+          "type": "text",
+          "placeholder": "为什么贴它？"
+        },
+        {
+          "key": "x",
+          "label": "位置X",
+          "type": "number",
+          "hidden": true
+        },
+        {
+          "key": "y",
+          "label": "位置Y",
+          "type": "number",
+          "hidden": true
+        },
+        {
+          "key": "w",
+          "label": "宽度",
+          "type": "number",
+          "hidden": true
+        },
+        {
+          "key": "rot",
+          "label": "旋转",
+          "type": "number",
+          "hidden": true
+        },
+        {
+          "key": "z",
+          "label": "层级",
+          "type": "number",
+          "hidden": true
+        }
+      ],
+      "views": [
+        {
+          "type": "gallery",
+          "label": "我贴的图",
+          "imageField": "img"
+        },
+        {
+          "type": "table",
+          "label": "全部",
+          "columns": [
+            "name",
+            "kind",
+            "note"
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "packs": [
+      "语文-古诗文-四五年级"
+    ],
+    "subject": "语文",
+    "dailyNew": 1,
+    "reviewMax": 6,
+    "mastery": "mastery",
+    "log": "log",
+    "mistake": "mistake",
+    "masteryFields": {
+      "title": "title",
+      "itemId": "item_id",
+      "subject": "subject",
+      "grade": "grade",
+      "level": "level",
+      "lastAt": "last_at",
+      "nextAt": "next_at",
+      "times": "times",
+      "wrongs": "wrongs"
+    },
+    "logFields": {
+      "title": "title",
+      "date": "date",
+      "subject": "subject",
+      "minutes": "minutes",
+      "feeling": "feeling",
+      "tags": "tags",
+      "body": "body"
+    },
+    "mistakeFields": {
+      "title": "title",
+      "date": "date",
+      "subject": "subject",
+      "cause": "cause",
+      "wrong": "wrong",
+      "right": "right",
+      "mastered": "mastered"
+    }
+  },
+  "home": {
+    "greeting": "今天，先搞定哪一件？",
+    "subtitle": "记下来的，才是真的学到了",
+    "quickActions": [
+      {
+        "object": "log",
+        "label": "记一条学习日志",
+        "icon": "📔"
+      },
+      {
+        "object": "mistake",
+        "label": "记一个错字 / 错题",
+        "icon": "🔍"
+      },
+      {
+        "object": "desk",
+        "label": "贴一张照片",
+        "icon": "📌"
+      }
+    ],
+    "stats": [
+      {
+        "label": "本周学了几分钟",
+        "object": "log",
+        "agg": "sum",
+        "field": "minutes",
+        "range": "thisWeek"
+      },
+      {
+        "label": "本周记了几条",
+        "object": "log",
+        "agg": "count",
+        "range": "thisWeek"
+      },
+      {
+        "label": "还没掌握的错题",
+        "object": "mistake",
+        "agg": "count",
+        "filter": {
+          "mastered": "还没"
+        },
+        "range": "all"
+      },
+      {
+        "label": "背熟了几篇",
+        "object": "mastery",
+        "agg": "count",
+        "filter": {
+          "level": "背熟了"
+        },
+        "range": "all"
+      },
+      {
+        "label": "学完的课题",
+        "object": "project",
+        "agg": "count",
+        "filter": {
+          "status": "学完了"
+        },
+        "range": "all"
+      }
+    ],
+    "panels": [
+      {
+        "type": "todo",
+        "object": "project",
+        "label": "课题清单",
+        "limit": 10
+      },
+      {
+        "type": "recent",
+        "object": "log",
+        "label": "最近记的",
+        "limit": 5
+      }
+    ],
+    "principles": [
+      "先自己想，再看答案",
+      "错哪个字就单独练哪个字，别整篇重抄",
+      "说「我不知道」不丢人，说「我猜是…我去查查」很酷",
+      "会不会，看证据，不看感觉"
+    ]
+  },
+  "seed": {
+    "project": [
+      {
+        "name": "课本里的诗人之谜",
+        "subject": "语文",
+        "kind": "大侦探课题",
+        "status": "想学",
+        "progress": 0,
+        "goal": "能自己看出课本按什么规则挑诗，并预测下一册会选什么"
+      },
+      {
+        "name": "数学的年龄之谜",
+        "subject": "数学",
+        "kind": "大侦探课题",
+        "status": "想学",
+        "progress": 0,
+        "goal": "能排出数学概念的发明时间线，说清课本为什么不按年代教"
+      },
+      {
+        "name": "一个定理，四百种证明",
+        "subject": "数学",
+        "kind": "大侦探课题",
+        "status": "想学",
+        "progress": 0,
+        "goal": "能说清「举例子」和「证明」差在哪，并分辨哪些不是证明"
+      },
+      {
+        "name": "错了两千年的常识",
+        "subject": "物理",
+        "kind": "大侦探课题",
+        "status": "想学",
+        "progress": 0,
+        "goal": "能说出哪些物理结论最反直觉，以及人类为什么卡了那么久"
+      },
+      {
+        "name": "1066年的餐桌之谜",
+        "subject": "英语",
+        "kind": "大侦探课题",
+        "status": "想学",
+        "progress": 0,
+        "goal": "写作文时知道该从哪一层挑词，能自己判断生词属于哪层"
+      },
+      {
+        "name": "古诗默写闯关",
+        "subject": "语文",
+        "kind": "日常练习",
+        "status": "在学",
+        "progress": 0,
+        "goal": "课文古诗能默写不丢字，诗题和作者也不漏"
+      }
+    ]
+  }
+}

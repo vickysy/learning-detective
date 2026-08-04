@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>工作台</title>
+<link rel="stylesheet" href="./ui.css">
+<link rel="stylesheet" href="./themes/theme.css" id="themeLink">
+</head>
+<body>
+
+<div id="boot" class="boot">
+  <div class="boot-inner">
+    <div class="boot-dot"></div>
+    <p id="bootMsg">正在打开工作台…</p>
+  </div>
+</div>
+
+<div id="app" class="app" hidden>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-name" id="brandName">工作台</div>
+      <div class="brand-sub" id="brandSub"></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot">
+      <button class="ghost-btn" id="btnBackup" title="把「我的数据」完整复制一份到备份文件夹">备份数据</button>
+      <button class="ghost-btn" id="btnAbout">这个工作台</button>
+      <div class="storage-tag" id="storageTag"></div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="btnMenu" aria-label="菜单">☰</button>
+      <h1 class="page-title" id="pageTitle">首页</h1>
+      <div class="topbar-right">
+        <input type="search" class="search" id="search" placeholder="搜索…" hidden>
+        <button class="primary-btn" id="btnNew" hidden>＋ 新建</button>
+      </div>
+    </header>
+
+    <div class="viewbar" id="viewbar" hidden></div>
+
+    <section class="content" id="content"></section>
+  </main>
+</div>
+
+<div class="modal-root" id="modalRoot" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
