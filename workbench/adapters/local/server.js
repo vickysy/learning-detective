@@ -488,6 +488,24 @@ async function handle(req, res, url) {
     return sendJSON(res, 200, { ok: true });
   }
 
+  // 学习计划：存在「我的数据/学习计划.json」，是用户数据，重建工作台不会被覆盖
+  if (p === '/api/plan') {
+    const file = path.join(DATA, '学习计划.json');
+    if (req.method === 'GET') {
+      let plan = {};
+      if (fs.existsSync(file)) {
+        try { plan = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { plan = {}; }
+      }
+      return sendJSON(res, 200, { plan });
+    }
+    if (req.method === 'PUT' || req.method === 'POST') {
+      const body = JSON.parse((await readBody(req)).toString('utf8') || '{}');
+      ensure(DATA);
+      fs.writeFileSync(file, JSON.stringify(body.plan || {}, null, 2), 'utf8');
+      return sendJSON(res, 200, { ok: true });
+    }
+  }
+
   // 学科内容包（古诗文题库等）。改 系统文件/packs/*.json 后刷新页面即可生效。
   if (p === '/api/packs' || p.startsWith('/api/packs/')) {
     const dir = path.join(SYS, 'packs');

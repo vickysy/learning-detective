@@ -169,6 +169,8 @@ export const api = {
     return req('/api/attachments', { method: 'POST', body: fd });
   },
   backup: () => req('/api/backup', { method: 'POST' }),
+  plan: () => req('/api/plan'),
+  savePlan: (plan) => req('/api/plan', { method: 'PUT', body: JSON.stringify({ plan }) }),
 };
 
 /* ---------------- 提示 & 弹窗 ---------------- */

@@ -7,10 +7,11 @@
 
 import { el, api, toast, todayStr, parseDate, pad, closeModal } from './util.js';
 import { store } from './store.js';
+import { loadPlan, intervalsOf, isRestDay, openPlanEditor, planLine, targetStatus } from './plan.js';
 
 /* ============ 熟练度与间隔 ============ */
 export const LEVELS = ['还没', '有点会', '会了', '背熟了'];
-const INTERVALS = [1, 3, 7, 15];          // 对应四个熟练度，答对之后隔几天再练
+const INTERVALS = [1, 3, 7, 15];          // 兜底：没设置学习计划时用这个
 
 const addDays = (n, from = new Date()) => {
   const d = new Date(from);
@@ -26,11 +27,24 @@ export function practiceConfig() {
   return {
     dailyNew: p.dailyNew ?? 1,
     reviewMax: p.reviewMax ?? 6,
+    intervals: null,      // 由 applyPlan 填
+    restToday: false,
     ...p,
     F: {                                   // 字段名映射，让它不绑死某一套 schema
       mastery: p.masteryFields || {}, log: p.logFields || {}, mistake: p.mistakeFields || {},
     },
   };
+}
+
+/** 把「我的数据/学习计划.json」里的设置灌进 cfg。没设置过就用 schema 里的默认值。 */
+export async function applyPlan(cfg) {
+  const plan = await loadPlan({ dailyNew: cfg.dailyNew, reviewMax: cfg.reviewMax });
+  cfg.dailyNew = plan.dailyNew;
+  cfg.reviewMax = plan.reviewMax;
+  cfg.intervals = intervalsOf(plan);
+  cfg.restToday = isRestDay(plan);
+  cfg.plan = plan;
+  return plan;
 }
 
 let packCache = null;
@@ -73,7 +87,9 @@ export function planToday(cfg, packs, masteryRows) {
     return n && n <= today;
   }), '该复习了').slice(0, cfg.reviewMax);
 
-  const fresh = take(all.filter((x) => !byId.has(x.id)), '新学').slice(0, cfg.dailyNew);
+  // 休息日不排新的，只把到期该复习的留下——留白也是计划的一部分
+  const newQuota = cfg.restToday ? 0 : cfg.dailyNew;
+  const fresh = take(all.filter((x) => !byId.has(x.id)), '新学').slice(0, newQuota);
 
   return { yesterday, due, fresh, list: [...yesterday, ...due, ...fresh] };
 }
@@ -203,7 +219,7 @@ export async function submitSession(cfg, results) {
       const old = byItem.get(item.id);
       const curLv = Math.max(0, LEVELS.indexOf(old?.[F2.level] ?? '还没'));
       const newLv = wrong ? Math.max(0, curLv - 1) : Math.min(LEVELS.length - 1, curLv + 1);
-      const gap = wrong ? 1 : INTERVALS[newLv];
+      const gap = wrong ? 1 : (cfg.intervals || INTERVALS)[newLv];
 
       const rec = {};
       const put = (k, v) => { if (F2[k]) rec[F2[k]] = v; };
@@ -236,6 +252,7 @@ export async function renderPractice(box, goHome) {
   }
 
   box.append(el('div', { class: 'readonly-meta', text: '正在排今天的任务…' }));
+  const myPlan = await applyPlan(cfg);
   const packs = await loadPacks(cfg);
   const rows = cfg.mastery ? await store.load(cfg.mastery).catch(() => []) : [];
   const plan = planToday(cfg, packs, rows);
@@ -245,10 +262,34 @@ export async function renderPractice(box, goHome) {
   const done = rows.filter((r) => String(r[cfg.F.mastery.lastAt] || '').slice(0, 10) === todayStr()).length;
 
   box.append(el('div', { class: 'hero' },
-    el('h2', { text: total ? '今天要练这些' : '今天的都练完了 🎉' }),
+    el('h2', { text: total ? '今天要练这些' : (cfg.restToday ? '今天休息 🌿' : '今天的都练完了 🎉') }),
     el('p', { text: total
       ? `${plan.yesterday.length} 篇昨天练过的　${plan.due.length} 篇该复习的　${plan.fresh.length} 篇新的`
-      : `今天已经练了 ${done} 篇。明天这个时候会自动排新的。` })));
+      : cfg.restToday
+        ? '按你定的计划，今天不排新的。想练随时可以点下面。'
+        : `今天已经练了 ${done} 篇。明天这个时候会自动排新的。` })));
+
+  // 计划条：一行说明 + 改计划入口
+  const rerender = () => { box.innerHTML = ''; renderPractice(box, goHome); };
+  box.append(el('div', { class: 'plan-bar' },
+    el('span', { class: 'plan-txt', text: planLine(myPlan) }),
+    el('button', { class: 'sub-btn', text: '改计划', onclick: () => openPlanEditor(myPlan, rerender) })));
+
+  // 目标进度（设了目标才显示）
+  const mastered = rows.filter((r) => ['会了', '背熟了'].includes(r[cfg.F.mastery.level])).length;
+  const ts = targetStatus(myPlan, mastered);
+  if (ts) {
+    box.append(el('div', { class: 'target-card' + (ts.enough ? '' : ' tight') },
+      el('div', { class: 'tg-t', text: ts.label }),
+      el('div', { class: 'tg-bar' }, el('i', { style: { width: Math.min(100, ts.done / ts.total * 100) + '%' } })),
+      el('div', { class: 'tg-s', text: ts.left === 0
+        ? `已经全部过关，${ts.total} 篇一个不落 🎉`
+        : `已过关 ${ts.done}/${ts.total} 篇　还剩 ${ts.daysLeft} 天（能练 ${ts.workDays} 天）` }),
+      el('div', { class: 'tg-h', text: ts.left === 0 ? ''
+        : ts.enough
+          ? `按每天 ${myPlan.dailyNew} 篇的速度，来得及。`
+          : `按现在的速度差一点——每天要 ${ts.needPerDay} 篇才够，或者把目标日期往后挪挪。` })));
+  }
 
   if (!total) {
     box.append(el('div', { class: 'empty' },
@@ -426,9 +467,10 @@ export async function todaySummary() {
   const cfg = practiceConfig();
   if (!cfg) return null;
   try {
+    await applyPlan(cfg);
     const packs = await loadPacks(cfg);
     const rows = cfg.mastery ? await store.load(cfg.mastery) : [];
     const plan = planToday(cfg, packs, rows);
-    return { count: plan.list.length, plan, cfg };
+    return { count: plan.list.length, plan, cfg, rest: cfg.restToday };
   } catch { return null; }
 }

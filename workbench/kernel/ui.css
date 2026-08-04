@@ -368,3 +368,31 @@ textarea.inp { min-height: 108px; resize: vertical; line-height: 1.7; }
   background: var(--accent); border: 1px solid var(--accent-ink); border-radius: 2px;
 }
 @media (max-width: 640px) { .desk { min-height: 200px; } }
+
+/* ================= 学习计划 ================= */
+.plan-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin:10px 0 16px;padding:8px 12px;border:1px dashed var(--line-2);border-radius:5px;background:var(--panel-2)}
+.plan-txt{font-size:12.5px;color:var(--ink-3);flex:1;min-width:200px}
+.target-card{border:1px solid var(--line-2);border-left:4px solid var(--accent);
+  border-radius:0 5px 5px 0;background:var(--panel);padding:13px 16px;margin-bottom:18px}
+.target-card.tight{border-left-color:var(--warn)}
+.tg-t{font-family:var(--font-title,inherit);font-size:15.5px;margin-bottom:8px}
+.tg-bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:8px}
+.tg-bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.target-card.tight .tg-bar i{background:var(--warn)}
+.tg-s{font-size:13px;color:var(--ink-2)}
+.tg-h{font-size:12px;color:var(--ink-3);margin-top:4px;line-height:1.7}
+.seg{display:flex;gap:6px}
+.seg.wrap{flex-wrap:wrap}
+.seg-b{font:inherit;font-size:12.5px;cursor:pointer;padding:5px 12px;border-radius:3px;
+  border:1px solid var(--line-2);background:var(--panel);color:var(--ink-2)}
+.seg-b:hover{background:var(--hover)}
+.seg-b.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.fld{display:block;margin-bottom:15px}
+.fld-l{display:block;font-size:13px;color:var(--ink-2);margin-bottom:5px;font-weight:500}
+.fld-h{display:block;font-size:11.5px;color:var(--ink-4);margin-top:5px;line-height:1.65}
+.fld-group{margin-bottom:15px}
+.fld-group .inp{margin-bottom:7px}
+.fld-row{display:flex;gap:8px}
+.fld-row .inp{flex:1}
+.modal-sub{font-size:12.5px;color:var(--ink-3);margin:-4px 0 14px}
