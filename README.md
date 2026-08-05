@@ -70,7 +70,7 @@
 **需要**：Node.js（免费，[nodejs.org](https://nodejs.org) 下 LTS 版，装一次）。仅此而已，没有别的依赖，不用 npm install。
 
 ```bash
-git clone https://github.com/<your-name>/learning-detective.git
+git clone https://github.com/vickysy/learning-detective.git
 cd learning-detective
 
 # 生成一个学习台
